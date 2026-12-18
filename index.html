@@ -71,14 +71,14 @@ button.card:active{box-shadow:none}
 @keyframes who{0%{opacity:0;transform:scale(.6)}15%,80%{opacity:1;transform:none}100%{opacity:0}}
 .go{animation:go .45s!important}@keyframes go{30%{transform:translateX(-10%) scale(1.06,.94)}60%{transform:translate(32%,-12%)}}
 .ouch{animation:ouch .5s!important}@keyframes ouch{15%,55%{transform:translateX(-7%);filter:brightness(1.9) saturate(.4)}35%,75%{transform:translateX(7%);filter:none}}
-.dash{animation:dash .52s}@keyframes dash{25%{transform:translateX(9%)}58%{transform:translate(-62%,12%)}}
-.dash2{animation:dash2 .52s}@keyframes dash2{25%{transform:translateX(9%) scale(1.1)}60%{transform:translate(-78%,10%) scale(1.22)}}
-.orb{position:absolute;z-index:3;bottom:26%;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 60% 40%,#fff 25%,#ffe45c 45%,#ff9d1e);box-shadow:-14px 5px 0 -4px #ffc83dcc,-26px 9px 0 -8px #ffc83d99;animation:orb .42s ease-in both;pointer-events:none}.orb.big{width:42px;height:42px}.orb.sm{width:15px;height:15px}
+.dash{animation:dash .52s;z-index:1}@keyframes dash{25%{transform:translateX(9%)}52%,68%{transform:translate(-75%,12%)}}
+.dash2{animation:dash2 .52s;z-index:1}@keyframes dash2{25%{transform:translateX(9%) scale(1.1)}52%,68%{transform:translate(-85%,10%) scale(1.22)}}
+.orb{position:absolute;z-index:3;bottom:26%;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 60% 40%,#fff 25%,#ffe45c 45%,#ff9d1e);box-shadow:-14px 5px 0 -4px #ffc83dcc,-26px 9px 0 -8px #ffc83d99;animation:orb .47s ease-in both;pointer-events:none}.orb.big{width:52px;height:52px}.orb.sm{width:24px;height:24px}
 @keyframes orb{0%{opacity:0;scale:.4}20%{opacity:1;scale:1}100%{left:70%;bottom:50%}}
-.boom svg,.claw svg{display:block;overflow:visible}.boom,.claw{position:absolute;z-index:3;pointer-events:none;animation:boom .5s both}.boom{right:16%;top:24%;width:110px}.boom.big{width:170px;right:9%;top:14%}.boom.sm{width:60px;right:24%}.claw{left:9%;bottom:6%;width:120px}.claw.big{width:180px;left:5%;bottom:0}
+.boom svg,.claw svg{display:block;overflow:visible}.boom,.claw{position:absolute;z-index:3;pointer-events:none;animation:boom .5s both}.boom{right:14%;top:20%;width:140px}.boom.big{width:200px;right:6%;top:8%}.boom.sm{width:95px;right:19%;top:26%}.claw{left:9%;bottom:6%;width:120px}.claw.big{width:180px;left:5%;bottom:0}
 @keyframes boom{0%{transform:scale(.3);opacity:0}35%{transform:scale(1.1);opacity:1}70%{opacity:1}100%{transform:scale(1.15);opacity:0}}
 .flash{position:absolute;inset:0;z-index:2;background:#fff6c0;animation:fl .42s both;pointer-events:none}@keyframes fl{0%{opacity:.6}100%{opacity:0}}
-.team::after{content:"";position:absolute;z-index:2;inset:-16% -4% -8% -6%;border-radius:50%;border:5px solid #d8f6ff;background:#7fd4ff66;opacity:0;scale:.6;transition:.2s;pointer-events:none}.team.safe::after{opacity:1;scale:1}.team.bonk::after{animation:bonk .4s}
+.team::after{content:"";position:absolute;z-index:2;inset:-16% calc(96% - var(--n,3)*31%) -8% -6%;border-radius:50%;border:5px solid #d8f6ff;background:#7fd4ff66;opacity:0;scale:.6;transition:.2s;pointer-events:none}.team.safe::after{opacity:1;scale:1}.team.bonk::after{animation:bonk .4s}
 @keyframes bonk{30%{transform:translateX(-5%) scale(.95);background:#ffffffb0}}
 .quake{animation:hit .13s 3}.stage.quake{animation-name:quake}@keyframes quake{25%{transform:translate(-5px,3px)}75%{transform:translate(5px,-3px)}}
 .tri{transition:opacity .15s}.tri.off{opacity:.45;pointer-events:none}.tip{animation:tip .7s infinite}@keyframes tip{50%{background:#ffe07a;transform:scale(1.04)}}
@@ -200,7 +200,7 @@ function prepDraw(){const n=P.team.length;box(`<div class="vs">${sp(P.b.id)}<div
 function fight(){const t=P.team.map(i=>({i,l:S.pets[i].lv}));if(P.ally)t.push(aid(t));const A=t.reduce((s,x)=>s+atk(x.i,x.l),0),H=t.reduce((s,x)=>s+hp(x.i,x.l),0),b={...P.b};
  if(b.evt)[b.hp,b.at]=EV[S.mine]
  B={...b,t,A,H,h:H,e:b.hp,g:0,n:0,c:0,up:false};shut();busy=false;T={sp:1.9};timer();
- $('#m').innerHTML=`<div class="stage">${bg(b.evt?'event':'cave')}<div class="foe">${sp(b.id)}</div><div class="team">${t.map(x=>sp(x.i)).join('')}</div></div><div class="panel"><div class="kv"><span>${N[b.id-1]}</span><span id="eh"></span></div><div class="bar f"><i id="eb"></i></div><div class="kv"><span>我們這隊</span><span id="hh"></span></div><div class="bar"><i id="hb"></i></div><p id="lg" aria-live="polite" style="min-height:3em"><b>指針停在綠色，攻擊最強！</b></p>${tmHtml}<div class="tri">${btn('atk','攻擊！','r')}${btn('def','防守','b')}${btn('sup','合體技','','id="sup"')}</div></div>`;hud();bars()}
+ $('#m').innerHTML=`<div class="stage">${bg(b.evt?'event':'cave')}<div class="foe">${sp(b.id)}</div><div class="team" style="--n:${t.length}">${t.map(x=>sp(x.i)).join('')}</div></div><div class="panel"><div class="kv"><span>${N[b.id-1]}</span><span id="eh"></span></div><div class="bar f"><i id="eb"></i></div><div class="kv"><span>我們這隊</span><span id="hh"></span></div><div class="bar"><i id="hb"></i></div><p id="lg" aria-live="polite" style="min-height:3em"><b>指針停在綠色，攻擊最強！</b></p>${tmHtml}<div class="tri">${btn('atk','攻擊！','r')}${btn('def','防守','b')}${btn('sup','合體技','','id="sup"')}</div></div>`;hud();bars()}
 function bars(){$('#eh').textContent=`${Math.max(0,B.e)} / ${B.hp}`;$('#hh').textContent=`${Math.max(0,B.h)} / ${B.H}`;$('#eb').style.width=Math.max(0,B.e/B.hp*100)+'%';$('#hb').style.width=Math.max(0,B.h/B.H*100)+'%';const s=$('#sup');s.disabled=B.g<4;s.textContent=B.g<4?`合體技 ${B.g}/4`:'合體技！'}
 const anim=(q,c)=>document.querySelectorAll(q).forEach((e,i)=>setTimeout(()=>{e.classList.add(c);setTimeout(()=>e.classList.remove(c),520)},i*90)),log=t=>$('#lg').innerHTML=`<b>${t}</b>`;
 /* 戰鬥演出：fx 在舞台上放一個特效，時間到自動移除 */
@@ -213,8 +213,8 @@ async function turn(k){if(busy||!B)return;busy=true;const b=B,g=grade(),gone=()=
  if(k=='atk'){b.c=g==2?b.c+1:0;d=Math.round(b.A*[.45,1,1.5][g]*(1+.1*Math.min(3,Math.max(0,b.c-1))));b.g=Math.min(4,b.g+g);t=['有點歪，只擦到一點','打中了！',b.c>1?`超準 ${b.c} 連擊！`:'太準了，超強一擊！'][g]}
  if(k=='sup'){d=Math.round(b.A*2.6);b.g=0;t='大家一起上，合體技！'}
  if(d){const sup=k=='sup',n=b.t.length;who(sup?'合體技！':'我們出招！');anim('.team .sp','go');beep([260,340],.09,'square');
-  for(let i=0;i<n;i++)setTimeout(()=>{if(!gone())fx('orb'+(sup||g==2?' big':g?'':' sm'),'',430,`left:${10+i*15}%`)},170+i*90);
-  await wait(560+n*60);if(gone())return;
+  for(let i=0,m=Math.max(3,n);i<m;i++)setTimeout(()=>{if(!gone())fx('orb'+(sup||g==2?' big':g?'':' sm'),'',480,`left:${10+i%n*15}%`)},170+i*110);
+  await wait(560+Math.max(3,n)*70);if(gone())return;
   b.e-=d;fx('boom'+(sup||g==2?' big':g?'':' sm'),BOOM,520);if(sup)fx('flash','',420);anim('.foe .sp','ouch');fx('fx',d);beep(sup||g==2?[440,660,880]:[300,400],.08,'square');log(t);bars()
  }else{guard=b.up?.2:.3;b.g=Math.min(4,b.g+(b.up?2:1));who('張開護盾！');$('.team').classList.add('safe');beep([500,620],.1,'sine');log('護盾擋在前面，對方要出招了');bars()}
  await wait(d?900:800);if(gone())return;if(b.e<=0)return end(true);
@@ -274,5 +274,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  /* 沒有專屬音效的按鈕，補一個共用的聲音：關閉往下、打開往上、提醒較低 */
  if(rang==n&&a!='snd'&&!(busy&&/^(atk|def|sup)$/.test(a)))$('#ov [role=alert]')||b.classList.contains('lock')?beep([260,200],.09):/^(shut|palback)$/.test(a)?beep([620,460],.05):a=='fight'?beep([392,523,659],.09,'square'):beep([520,680],.05)});
 if(!S.lead&&S.egg<=0)S.egg=6;
+/* 有新版就自動換上，不等手機的舊畫面過期；戰鬥或視窗打開時不打斷 */
+const VER='20261219a',fresher=async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^\w{9,12}$/.test(v)&&v!=VER&&!B&&!P&&!F&&$('#ov').hidden&&!location.search.includes(v))location.replace('?v='+v)}catch{}};
+if(location.hostname.endsWith('github.io')){fresher();document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresher()})}
 if(hot?.ready)hot.ready(d=>{if(d?.food)S={...S,...d};draw()});else draw();
 }</script></body></html>
