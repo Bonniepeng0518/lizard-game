@@ -128,7 +128,7 @@ const $=s=>document.querySelector(s),R=n=>Math.floor(Math.random()*n),pick=a=>a[
 let tab='home',area=0,mine=Math.min(S.mine,3),hits=0,msg='',T=null,B=null,busy=false,P=null;
 const own=i=>!!S.pets[i],ids=()=>Object.keys(S.pets).map(Number).sort((a,b)=>S.pets[b].lv-S.pets[a].lv||a-b);
 const sp=(i,c='')=>{const k=(i-1)%40;return`<span class="sp ${i>40?'sh':''} ${c}" role="img" aria-label="${i>40?'神祕剪影':N[i-1]}" style="${i>40?`background-position:${k%10/9*100}% ${Math.floor(k/10)/3*100}%`:`background-image:url(img/${i}.png)`}"></span>`};
-let ac;const beep=(f,d=.12,t='triangle')=>{if(!S.snd)return;try{ac??=new(window.AudioContext||webkitAudioContext)();[].concat(f).forEach((q,i)=>{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+i*d;o.type=t;o.frequency.value=q;g.gain.setValueAtTime(.12,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)})}catch{}};
+let ac,rang=0;const beep=(f,d=.12,t='triangle')=>{rang++;if(!S.snd)return;try{ac??=new(window.AudioContext||webkitAudioContext)();if(ac.state!='running')ac.resume();[].concat(f).forEach((q,i)=>{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+i*d;o.type=t;o.frequency.value=q;g.gain.setValueAtTime(.12,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)})}catch{}};
 /* ===== 圖 ===== */
 const I=(d)=>`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${d}</svg>`;
 const ico={home:I('<path d="M12 2c4 0 7 7 7 12a7 7 0 0 1-14 0C5 9 8 2 12 2z"/>'),wild:I('<path d="M12 2l5 7h-3l5 7h-5v6h-4v-6H5l5-7H7z"/>'),mine:I('<path d="M3 8c6-6 12-6 18 0l-2 2c-2-2-3-3-5-3.500L14 22h-4V6.500C8 7 7 8 5 10z"/>'),event:I('<path d="M12 1l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z"/>'),dex:I('<path d="M4 3h7v18H4zM13 3h7v18h-7z"/>'),gem:I('<path fill="#7ee6ff" d="M6 4h12l4 6-10 11L2 10z"/><path fill="#d5f8ff" d="M6 4h6L8 10H2z"/>')};
@@ -270,7 +270,9 @@ fight(){if(P?.team.length)fight()},atk(){turn('atk')},def(){turn('def')},sup(){i
 info(i){i=+i;const p=S.pets[i];box(`<h2>${nm(i)}</h2>${sp(i)}<p>${i} 號 ${N[i-1]}・${ZONE[rar(i)]}・等級 ${p.lv}<br>攻擊 ${atk(i,p.lv)}　體力 ${hp(i,p.lv)}</p>${btn('name','取名字','',`data-i="${i}"`)}<div class="row">${btn('shut','關閉','b')}${btn('lead','帶牠回家','',`data-i="${i}"`)}</div>`)},
 reset(){box(`<h2>真的要重新開始？</h2><p>所有蜥蜴和水晶都會消失，不能復原。你的夥伴碼和夥伴選單會留著。</p><div class="row">${btn('shut','不要')}${btn('wipe','全部清除','r')}</div>`)},
 wipe(){S={...fresh(),me:me(),pals:S.pals};save();area=mine=0;tab='home';A.shut()}};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled&&b.dataset.a)A[b.dataset.a]?.(b.dataset.i)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||!b.dataset.a)return;const a=b.dataset.a,n=rang;A[a]?.(b.dataset.i);
+ /* 沒有專屬音效的按鈕，補一個共用的聲音：關閉往下、打開往上、提醒較低 */
+ if(rang==n&&a!='snd'&&!(busy&&/^(atk|def|sup)$/.test(a)))$('#ov [role=alert]')||b.classList.contains('lock')?beep([260,200],.09):/^(shut|palback)$/.test(a)?beep([620,460],.05):a=='fight'?beep([392,523,659],.09,'square'):beep([520,680],.05)});
 if(!S.lead&&S.egg<=0)S.egg=6;
 if(hot?.ready)hot.ready(d=>{if(d?.food)S={...S,...d};draw()});else draw();
 }</script></body></html>
