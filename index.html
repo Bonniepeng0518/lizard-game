@@ -66,6 +66,22 @@ button.card:active{box-shadow:none}
 .team{position:absolute;left:3%;bottom:4%;display:flex;width:62%}.team .sp{width:34%;max-width:130px;margin-right:-7%}
 .fx{position:absolute;right:20%;top:24%;font-size:42px;font-weight:900;color:#fff;-webkit-text-stroke:8px var(--hot);paint-order:stroke fill;animation:up .8s forwards;pointer-events:none}
 @keyframes up{to{transform:translateY(-60px);opacity:0}}
+.fx{z-index:4}.fx.us{right:auto;left:16%;top:40%;font-size:36px;animation-duration:1.1s;white-space:nowrap}.fx.ok{-webkit-text-stroke-color:#1d6fa8;font-size:30px;left:8%}
+.who{position:absolute;z-index:4;top:8px;left:0;right:0;margin:auto;width:fit-content;background:var(--leaf);color:#fff;border-radius:99px;padding:5px 18px;font-size:19px;font-weight:900;animation:who 1.15s both;pointer-events:none}.who.bad{background:#b3300f}
+@keyframes who{0%{opacity:0;transform:scale(.6)}15%,80%{opacity:1;transform:none}100%{opacity:0}}
+.go{animation:go .45s!important}@keyframes go{30%{transform:translateX(-10%) scale(1.06,.94)}60%{transform:translate(32%,-12%)}}
+.ouch{animation:ouch .5s!important}@keyframes ouch{15%,55%{transform:translateX(-7%);filter:brightness(1.9) saturate(.4)}35%,75%{transform:translateX(7%);filter:none}}
+.dash{animation:dash .52s}@keyframes dash{25%{transform:translateX(9%)}58%{transform:translate(-62%,12%)}}
+.dash2{animation:dash2 .52s}@keyframes dash2{25%{transform:translateX(9%) scale(1.1)}60%{transform:translate(-78%,10%) scale(1.22)}}
+.orb{position:absolute;z-index:3;bottom:26%;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 60% 40%,#fff 25%,#ffe45c 45%,#ff9d1e);box-shadow:-14px 5px 0 -4px #ffc83dcc,-26px 9px 0 -8px #ffc83d99;animation:orb .42s ease-in both;pointer-events:none}.orb.big{width:42px;height:42px}.orb.sm{width:15px;height:15px}
+@keyframes orb{0%{opacity:0;scale:.4}20%{opacity:1;scale:1}100%{left:70%;bottom:50%}}
+.boom svg,.claw svg{display:block;overflow:visible}.boom,.claw{position:absolute;z-index:3;pointer-events:none;animation:boom .5s both}.boom{right:16%;top:24%;width:110px}.boom.big{width:170px;right:9%;top:14%}.boom.sm{width:60px;right:24%}.claw{left:9%;bottom:6%;width:120px}.claw.big{width:180px;left:5%;bottom:0}
+@keyframes boom{0%{transform:scale(.3);opacity:0}35%{transform:scale(1.1);opacity:1}70%{opacity:1}100%{transform:scale(1.15);opacity:0}}
+.flash{position:absolute;inset:0;z-index:2;background:#fff6c0;animation:fl .42s both;pointer-events:none}@keyframes fl{0%{opacity:.6}100%{opacity:0}}
+.team::after{content:"";position:absolute;z-index:2;inset:-16% -4% -8% -6%;border-radius:50%;border:5px solid #d8f6ff;background:#7fd4ff66;opacity:0;scale:.6;transition:.2s;pointer-events:none}.team.safe::after{opacity:1;scale:1}.team.bonk::after{animation:bonk .4s}
+@keyframes bonk{30%{transform:translateX(-5%) scale(.95);background:#ffffffb0}}
+.quake{animation:hit .13s 3}.stage.quake{animation-name:quake}@keyframes quake{25%{transform:translate(-5px,3px)}75%{transform:translate(5px,-3px)}}
+.tri{transition:opacity .15s}.tri.off{opacity:.45;pointer-events:none}.tip{animation:tip .7s infinite}@keyframes tip{50%{background:#ffe07a;transform:scale(1.04)}}
 #goal{flex:none;display:flex;align-items:center;gap:10px;text-align:left;border-radius:0;box-shadow:none;background:#b9e8a4;padding:6px 14px;font-size:15px;line-height:1.3;min-height:50px}#goal:active{transform:none}#goal[hidden]{display:none}
 #goal span{flex:1}#goal small{display:block;font-size:13px;font-weight:700}#goal b{flex:none;background:var(--deep);color:#fff;border-radius:99px;padding:5px 14px}#goal.ok{background:var(--sun)}#goal.ok b{background:var(--hot)}
 .hero.pet{display:flex;align-items:flex-end;justify-content:center}.hero.pet .sp{height:var(--z);flex:none}.hero.pet::before{left:calc(50% - var(--z)*.38);right:calc(50% - var(--z)*.38)}
@@ -88,7 +104,7 @@ input{width:100%;min-height:48px;font-size:22px;font-weight:700;text-align:cente
 @media(min-width:700px){body{font-size:18px}.panel{padding:20px 28px}.list{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}.card .sp{width:100px}}
 @media(min-width:700px) and (max-height:700px){nav{order:1}#goal{order:2}main{order:3}nav button{min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px}nav button svg{margin:0}}
 @media(max-height:620px) and (max-width:699px){header{padding:4px 12px}.panel{padding:10px 14px 12px;gap:8px}.stage{flex-basis:150px}nav button{min-height:54px;padding:5px 0}#goal{min-height:46px;padding:4px 12px}h2{font-size:21px}.box{gap:10px;padding-top:14px}.tm{height:36px}}
-@media(prefers-reduced-motion:reduce){.hero .sp,.hop,.hit,.wob{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.hero .sp,.hop,.hit,.wob,.go,.ouch,.dash,.dash2,.quake,.tip{animation:none!important}.flash{display:none}.tip{background:#ffe07a}}
 </style></head><body>
 <div id="app"><header><h1>蜥蜴培育遊戲</h1><span class="pill" id="ore"></span><button id="snd" data-a="snd"></button></header>
 <button id="goal" data-a="goal"></button><main id="m"></main><nav id="n" aria-label="主選單"></nav></div>
@@ -187,12 +203,30 @@ function fight(){const t=P.team.map(i=>({i,l:S.pets[i].lv}));if(P.ally)t.push(ai
  $('#m').innerHTML=`<div class="stage">${bg(b.evt?'event':'cave')}<div class="foe">${sp(b.id)}</div><div class="team">${t.map(x=>sp(x.i)).join('')}</div></div><div class="panel"><div class="kv"><span>${N[b.id-1]}</span><span id="eh"></span></div><div class="bar f"><i id="eb"></i></div><div class="kv"><span>我們這隊</span><span id="hh"></span></div><div class="bar"><i id="hb"></i></div><p id="lg" aria-live="polite" style="min-height:3em"><b>指針停在綠色，攻擊最強！</b></p>${tmHtml}<div class="tri">${btn('atk','攻擊！','r')}${btn('def','防守','b')}${btn('sup','合體技','','id="sup"')}</div></div>`;hud();bars()}
 function bars(){$('#eh').textContent=`${Math.max(0,B.e)} / ${B.hp}`;$('#hh').textContent=`${Math.max(0,B.h)} / ${B.H}`;$('#eb').style.width=Math.max(0,B.e/B.hp*100)+'%';$('#hb').style.width=Math.max(0,B.h/B.H*100)+'%';const s=$('#sup');s.disabled=B.g<4;s.textContent=B.g<4?`合體技 ${B.g}/4`:'合體技！'}
 const anim=(q,c)=>document.querySelectorAll(q).forEach((e,i)=>setTimeout(()=>{e.classList.add(c);setTimeout(()=>e.classList.remove(c),520)},i*90)),log=t=>$('#lg').innerHTML=`<b>${t}</b>`;
-function turn(k){if(busy||!B)return;busy=true;let g=grade(),d=0,guard=1;
- if(k=='atk'){B.c=g==2?B.c+1:0;d=Math.round(B.A*[.45,1,1.5][g]*(1+.1*Math.min(3,Math.max(0,B.c-1))));B.g=Math.min(4,B.g+g);log(['有點歪，只擦到一點','打中了！',B.c>1?`超準 ${B.c} 連擊！`:'太準了，超強一擊！'][g])}
- if(k=='sup'){d=Math.round(B.A*2.6);B.g=0;log('大家一起上，合體技！')}
- if(k=='def'){guard=B.up?.2:.3;B.g=Math.min(4,B.g+(B.up?2:1));log('全隊防守，準備接招')}
- if(d){B.e-=d;anim('.team .sp','hop');anim('.foe .sp','hit');beep(g==2||k=='sup'?[440,660,880]:[300,400],.08,'square');$('.stage').insertAdjacentHTML('beforeend',`<span class="fx">${d}</span>`);const f=$('.stage').lastElementChild;setTimeout(()=>f.remove(),800)}
- bars();setTimeout(()=>{if(B.e<=0)return end(true);const big=B.up,e=Math.max(1,Math.round(B.at*(big?1.9:.85)*(.88+Math.random()*.24)*guard));B.h-=e;B.n++;B.up=B.n%3==2;$('.foe').classList.toggle('up',B.up);anim('.foe .sp','hop');anim('.team .sp','hit');beep(140,.15,'sawtooth');log((big?(guard<1?`擋住大招了！只少 ${e} 體力`:`大招好痛！少了 ${e} 體力`):`${N[B.id-1]}反擊，少了 ${e} 體力`)+(B.up?'<br><span class="warn">小心！牠在集氣，下一招很強，快防守！</span>':''));bars();setTimeout(()=>{if(B.h<=0)return end(false);busy=false},600)},900)}
+/* 戰鬥演出：fx 在舞台上放一個特效，時間到自動移除 */
+const wait=m=>new Promise(r=>setTimeout(r,m));
+const fx=(c,h='',ms=900,st='')=>{const g=$('.stage');if(!g)return;const e=document.createElement('span');e.className=c;e.innerHTML=h;e.style.cssText=st;e.setAttribute('aria-hidden','true');g.append(e);setTimeout(()=>e.remove(),ms)};
+const who=(t,c='')=>fx('who '+c,t,1150);
+const BOOM='<svg viewBox="0 0 100 100"><path d="M50 2 61 30 90 14 74 42 99 54 71 62 82 92 54 74 36 98 34 70 4 78 24 54 1 36 32 34 26 6 45 28Z" fill="#ff8a2c" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M50 26 57 41 74 38 64 52 73 66 56 63 47 77 43 61 27 60 38 49 31 34 46 41Z" fill="#fff2a8"/></svg>';
+const CLAW='<svg viewBox="0 0 100 100" fill="none" stroke-linecap="round"><g stroke="#8c1d10" stroke-width="13"><path d="M88 8Q62 42 34 62M98 34Q74 66 46 86M66 2Q42 28 12 44"/></g><g stroke="#fff" stroke-width="6"><path d="M88 8Q62 42 34 62M98 34Q74 66 46 86M66 2Q42 28 12 44"/></g></svg>';
+async function turn(k){if(busy||!B)return;busy=true;const b=B,g=grade(),gone=()=>B!==b||!$('.foe'),tri=$('.tri');let d=0,guard=1,t='';tri.classList.add('off');
+ if(k=='atk'){b.c=g==2?b.c+1:0;d=Math.round(b.A*[.45,1,1.5][g]*(1+.1*Math.min(3,Math.max(0,b.c-1))));b.g=Math.min(4,b.g+g);t=['有點歪，只擦到一點','打中了！',b.c>1?`超準 ${b.c} 連擊！`:'太準了，超強一擊！'][g]}
+ if(k=='sup'){d=Math.round(b.A*2.6);b.g=0;t='大家一起上，合體技！'}
+ if(d){const sup=k=='sup',n=b.t.length;who(sup?'合體技！':'我們出招！');anim('.team .sp','go');beep([260,340],.09,'square');
+  for(let i=0;i<n;i++)setTimeout(()=>{if(!gone())fx('orb'+(sup||g==2?' big':g?'':' sm'),'',430,`left:${10+i*15}%`)},170+i*90);
+  await wait(560+n*60);if(gone())return;
+  b.e-=d;fx('boom'+(sup||g==2?' big':g?'':' sm'),BOOM,520);if(sup)fx('flash','',420);anim('.foe .sp','ouch');fx('fx',d);beep(sup||g==2?[440,660,880]:[300,400],.08,'square');log(t);bars()
+ }else{guard=b.up?.2:.3;b.g=Math.min(4,b.g+(b.up?2:1));who('張開護盾！');$('.team').classList.add('safe');beep([500,620],.1,'sine');log('護盾擋在前面，對方要出招了');bars()}
+ await wait(d?900:800);if(gone())return;if(b.e<=0)return end(true);
+ /* 對方回擊 */
+ const big=b.up,raw=b.at*(big?1.9:.85)*(.88+Math.random()*.24),full=Math.max(1,Math.round(raw)),e=Math.max(1,Math.round(raw*guard)),safe=guard<1;
+ who(big?`${N[b.id-1]}放大招！`:`換${N[b.id-1]}攻擊！`,'bad');await wait(450);if(gone())return;
+ anim('.foe',big?'dash2':'dash');beep(big?[120,90,70]:[170,120],.1,'sawtooth');await wait(big?330:300);if(gone())return;
+ b.h-=e;b.n++;fx('claw'+(big?' big':''),CLAW,520);if(big)$('.stage').classList.add('quake');if(safe)$('.team').classList.add('bonk');else anim('.team .sp','ouch');
+ fx('fx us'+(safe?' ok':''),(safe?'擋住！':'')+'−'+e,1100);beep(safe?[700,500]:[140,100],.12,safe?'triangle':'sawtooth');bars();
+ b.up=b.n%3==2;log((safe?`擋住了！本來會少 ${full}，只少 ${e}`:`${big?'大招好痛！':'被打中了！'}我們少了 ${e} 體力`)+(b.up?`<br><span class="warn">${N[b.id-1]}在集氣，下一招很強，快防守！</span>`:''));
+ await wait(650);if(gone())return;$('.team').classList.remove('safe','bonk');$('.stage').classList.remove('quake');if(b.h<=0)return end(false);
+ $('.foe').classList.toggle('up',b.up);$('[data-a=def]').classList.toggle('tip',b.up);tri.classList.remove('off');busy=false}
 function end(win){const b=B;B=null;T=null;busy=false;msg='';let t='';
  if(win){beep([523,659,784,1047],.13);const isNew=!own(b.id);if(b.evt){const w=week(),first=S.week!=w.k;S.week=w.k;S.ore+=first?10:5;t=`得到 ${first?10:5} 個水晶。`;if(isNew)join(b.id,5)}
   else{const m=b.m;if(m==S.mine)S.mine++;S.ore+=6+m*3;join(b.id,3+m*3);hits=0;t=`得到 ${6+m*3} 個水晶，${MINE[m].n}打通了！`+(AREA[m+1]?`野外新地區「${AREA[m+1].n}」也開放了。`:'')}
