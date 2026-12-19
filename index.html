@@ -151,7 +151,7 @@ input{width:100%;min-height:48px;font-size:22px;font-weight:700;text-align:cente
 #rest .box{padding-bottom:24px}#remaining{font-size:clamp(48px,14vw,68px);font-variant-numeric:tabular-nums;color:var(--leaf);line-height:1.2}
 #remind{position:fixed;top:10%;left:50%;transform:translateX(-50%);width:max-content;max-width:95%;background:var(--paper);padding:10px 16px;border-radius:20px;box-shadow:0 4px 16px #123a3566;font-weight:900;pointer-events:none;z-index:999}
 textarea{width:100%;height:clamp(84px,16vh,160px);resize:none;border:3px solid var(--leaf);border-radius:14px;padding:10px;font:16px/1.4 monospace;color:inherit;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
-#crack{background:none;box-shadow:none;border:0;display:block;margin:auto;height:190px;width:170px}#crack svg,.nest svg{height:100%;max-width:100%}.nest{height:150px;margin:8px auto;display:grid;place-items:center}.nest.in{position:relative}.nest.in:after{content:'';position:absolute;left:50%;bottom:-10px;width:190px;height:62px;transform:translateX(-50%);border:4px solid #123a35;border-radius:24px 24px 95px 95px;background:repeating-linear-gradient(12deg,#d9a45c 0 7px,#b98246 7px 12px)}.nest.in{margin-bottom:22px}#notice:empty{display:none}
+#crack{background:none;box-shadow:none;border:0;display:block;margin:auto;height:190px;width:170px}#crack svg,.nest svg{height:100%!important;max-width:100%}#crack svg,.nest[style] svg{filter:hue-rotate(var(--h)) saturate(1.5)}.nest .sp{height:150px;width:150px}.nest{height:150px;margin:8px auto;display:grid;place-items:center}.nest.in{position:relative}.nest.in:after{content:'';position:absolute;left:50%;bottom:-10px;width:190px;height:62px;transform:translateX(-50%);border:4px solid #123a35;border-radius:24px 24px 95px 95px;background:repeating-linear-gradient(12deg,#d9a45c 0 7px,#b98246 7px 12px)}.nest.in{margin-bottom:22px}#notice:empty{display:none}
 </style></head><body>
 <div id="app"><header><h1>蜥蜴培育遊戲</h1><span class="pill" id="ore"></span><button id="snd" data-a="snd"></button></header>
 <button id="goal" data-a="goal"></button><main id="m"></main><nav id="n" aria-label="主選單"></nav></div>
@@ -431,7 +431,7 @@ function clean(x){
  if('nick'in x)opt(()=>{for(const [k,n] of Object.entries(obj(x.nick)))opt(()=>s.nick[key(k)]=str(n,8))});
  if('seen'in x)opt(()=>{obj(x.seen);s.seen={};for(const k of ['home','wild','mine','event','dex'])if(x.seen[k])s.seen[k]=1});
  for(const k of ['day','foe'])if(k in x)opt(()=>{const v=obj(x[k]),o={id:id(v.id)};if(k=='day'||'k'in v)o.k=str(v.k);s[k]=o});
- list('last',id);list('got',gift);list('sent',v=>({i:id(obj(v).i),n:str(v.n),c:gift(v.c)}));
+ list('last',id);list('rb',v=>num(v,GIFTS.length-1));list('got',gift);list('sent',v=>({i:id(obj(v).i),n:str(v.n),c:gift(v.c)}));
  if(!s.lead&&!s.egg)s.egg=6;return s
 }
 function loadGame(){
@@ -535,16 +535,16 @@ function restTick(start=false){
  let r=memory;
  if(!offline)try{r=JSON.parse(localStorage.getItem(RK))}catch{if(!r)r={}}
  let u=valid(r?.u),t=valid(r?.t),end=Math.min(valid(r?.end),now+REST);
- let p=r?.p?1:0,g=r?.g?1:0;
+ let p=r?.p?1:0,g=r?.g?1:0,c=valid(r?.c);
  if(end&&end<=now){u=end=0;t=now}
  else if(!end&&!paused&&!g&&!document.hidden){
   if(now-t>=REST){u=0;t=now}
   const before=u;u+=Math.max(0,Math.min(now-Math.max(t,activeFrom),2000));t=now;
   if(before<(PLAY-2)*MIN&&u>=(PLAY-2)*MIN){const e=$('#remind');e.hidden=false;setTimeout(()=>e.hidden=true,5000)}
-  if(u>=PLAY*MIN){end=now+REST;p=0;g=1}
+  if(u>=PLAY*MIN){end=now+REST;p=0;g=1;c=end}
  }
  if(!end&&paused&&readyPlay&&!valid(r?.end))return;
- memory={u,t,end,p,g};if(!offline&&!putKey(RK,JSON.stringify(memory)))offline=true;
+ memory={u,t,end,p,g,c};if(!offline&&!putKey(RK,JSON.stringify(memory)))offline=true;
  if(end&&B&&!paused&&end-now>REST-3*MIN)return;
  if(!end&&!paused&&!valid(r?.end)&&!g)return;
  if(!paused){
@@ -553,19 +553,27 @@ function restTick(start=false){
  }
  if(!end){
   readyPlay=true;
-  if(g){screenRest.innerHTML=`<div class="box"><h2>休息好了！</h2><button id="crack" class="wob" aria-label="點蛋孵化">${egg(1)}</button><p><b>蛋在動了，點點看！</b></p></div>`;$('#crack').onclick=openRest;$('#crack').focus()}
+  if(g){screenRest.innerHTML=`<div class="box"><h2>休息好了！</h2><button id="crack" class="wob" style="--h:${hue()}deg" aria-label="點蛋孵化">${egg(1)}</button><p><b>蛋在動了，點點看！</b></p></div>`;$('#crack').onclick=openRest;$('#crack').focus()}
   else restDone('<h2>休息好了！</h2>');
   return
  }
  readyPlay=false;
  if(!$('#remaining')){
-  screenRest.innerHTML=`<div class="box"><h2>${p?'噓，蛋在睡覺':'休息時間到了！'}</h2><div class="nest${p?' in':''}">${egg(6)}</div><p>${p?`<b>${gold()?'今天的蜥蜴蛋':'水晶蛋'}正在長大。</b><br>去喝水、動一動，時間到再回來孵！`:`<b>把蛋放進窩裡，牠要安靜睡 ${REST/MIN} 分鐘。</b>`}</p>${p?'':'<button id="place">把蛋放進窩裡</button>'}<b id="remaining" role="timer"></b><p><small>${noSave?'這台裝置無法存檔，請不要關掉遊戲。':'紀錄都存好了，不會不見。'}</small></p></div>`;
+  screenRest.innerHTML=`<div class="box"><h2>${p?'噓，蛋在睡覺':'休息時間到了！'}</h2><div class="nest${p?' in':''}" style="--h:${hue()}deg">${egg(6)}</div><p>${p?`<b>裡面是什麼呢？</b><br>去喝水、動一動，時間到再回來孵！`:`<b>把蛋放進窩裡，牠要安靜睡 ${REST/MIN} 分鐘。</b>`}</p>${p?'':'<button id="place">把蛋放進窩裡</button>'}<b id="remaining" role="timer"></b><p><small>${noSave?'這台裝置無法存檔，請不要關掉遊戲。':'紀錄都存好了，不會不見。'}</small></p></div>`;
   const e=$('#place');if(e)e.onclick=()=>{let v=memory;try{v=JSON.parse(localStorage.getItem(RK))||v}catch{}memory={...v,p:1};putKey(RK,JSON.stringify(memory));beep([523,440,392],.2,'sine');screenRest.innerHTML='';restTick()}
  }
  const n=Math.ceil((end-now)/1000);$('#remaining').textContent=[Math.floor(n/60),n%60].map(v=>String(v).padStart(2,'0')).join(':')
 }
-/* 休息蛋：每天第一顆孵出蜥蜴，之後是水晶蛋，這樣不會為了拿蜥蜴一直玩 */
-const restEgg=()=>newIn(1,30),gold=()=>S.lead&&S.rd!=new Date().toDateString()&&restEgg().length>0;
+/* 休息驚喜蛋：每天第一顆孵出新蜥蜴；之後從 GIFTS 抽，全部開過一輪才會重複（S.rb＝這一輪還沒開的） */
+const restEgg=()=>{const a=newIn(1,30),b=newIn(81,87);return b.length&&(!a.length||Math.random()<.3)?b:a},gold=()=>S.lead&&S.rd!=new Date().toDateString()&&restEgg().length>0;
+const GIFTS=[()=>{S.ore+=20;return[ico.gem,'水晶蛋！','得到 20 個水晶！']},
+()=>{S.food=S.food.map(v=>v+4);return[GOODS[1],'野餐蛋！','三種食物各得到 4 份！']},
+()=>{S.heal=(S.heal||0)+1;return[GOODS[6],'藥膏蛋！','得到 1 個復原藥膏，對戰時可以救回整隊！']},
+()=>{S.ult=(S.ult||0)+2;return[GOODS[7],'絕招蛋！','得到絕招軟糖，可以多放 2 次絕招！']},
+()=>{const p=S.pets[S.lead];if(!p||p.lv>=MAX)return GIFTS[0]();p.lv=Math.min(MAX,p.lv+3);p.xp=0;delete p.t;clue=null;return[sp(S.lead,'hop'),'力量蛋！',`${nm(S.lead)}睡飽了，升到等級 ${p.lv}！`]},
+()=>{S.ore+=40;return[GIFT,'寶箱蛋！','哇，裡面有 40 個水晶！']}];
+const surprise=()=>{const all=GIFTS.map((_,k)=>k);if(!S.rb?.length)S.rb=all;const k=S.rb.splice(R(S.rb.length),1)[0];if(!S.rb.length)S.rb=all.filter(x=>x!=k);return GIFTS[k]()};
+const hue=()=>Math.floor((memory?.c||0)/1000)%8*45;
 function restDone(h){screenRest.innerHTML=`<div class="box">${h}<button id="resume">繼續玩</button></div>`;
  $('#resume').onclick=()=>{restTick();if(!readyPlay)return;
   if(T)T.t+=performance.now()-freezeAt;
@@ -576,15 +584,15 @@ function openRest(){let v=memory;try{v=JSON.parse(localStorage.getItem(RK))||v}c
  if(!v.g)return restDone('<h2>休息好了！</h2>');
  memory={...v,g:0,p:0};putKey(RK,JSON.stringify(memory));
  if(!B&&readKey(K)!==lastRaw&&readKey(K))loadGame();
- let h;if(gold()){const i=pick(restEgg());join(i);S.rd=new Date().toDateString();h=`<h2>${N[i-1]}誕生了！</h2>${sp(i,'hop')}<p>圖鑑 ${i} 號。謝謝你讓牠好好睡！</p>`}
- else{S.ore+=10;h=`<h2>水晶蛋打開了！</h2><div class="nest">${ico.gem}</div><p><b>得到 10 個水晶！</b></p>`}
+ let h;if(gold()){const i=pick(restEgg());join(i,3);S.rd=new Date().toDateString();h=`<h2>${N[i-1]}誕生了！</h2>${sp(i,'hop')}<p>圖鑑 ${i} 號。謝謝你讓牠好好睡！</p>`}
+ else{const [p,t,m]=surprise();h=`<h2>${t}</h2><div class="nest">${p}</div><p><b>${m}</b></p>`}
  save();hud();beep([523,659,784,1047],.13);restDone(h)}
 loadGame();restTick(true);setInterval(()=>restTick(),1000);
 document.addEventListener('visibilitychange',()=>{activeFrom=Date.now();restTick()});
 addEventListener('storage',e=>{if(e.key==RK&&!document.hidden){let end;try{end=JSON.parse(e.newValue)?.end}catch{}if(!!end!==!!memory?.end)restTick()}});
 
 /* 有新版就自動換上，不等手機的舊畫面過期；戰鬥或視窗打開時不打斷 */
-const VER='20261220a',fresher=async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^\w{9,12}$/.test(v)&&v!=VER&&!paused&&!B&&!P&&!F&&$('#ov').hidden&&!location.search.includes(v))location.replace('?v='+v)}catch{}};
+const VER='20261220b',fresher=async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^\w{9,12}$/.test(v)&&v!=VER&&!paused&&!B&&!P&&!F&&$('#ov').hidden&&!location.search.includes(v))location.replace('?v='+v)}catch{}};
 if(location.hostname.endsWith('github.io')){fresher();document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresher()})}
 if(hot?.ready)hot.ready(d=>{if(d?.food)S={...S,...d};draw()});else draw();
 }</script></body></html>
