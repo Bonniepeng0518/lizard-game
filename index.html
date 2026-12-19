@@ -147,10 +147,17 @@ input{width:100%;min-height:48px;font-size:22px;font-weight:700;text-align:cente
 @media(min-width:700px) and (max-height:700px){nav{order:1}#goal{order:2}main{order:3}nav{padding:5px 8px 9px;border:0}.stage:has(.spots){flex-basis:262px}nav button{min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px;padding:2px}nav button svg{margin:0;width:32px;height:32px}}
 @media(max-height:620px) and (max-width:699px){header{padding:4px 12px}.panel{padding:10px 14px 12px;gap:8px}.stage{flex-basis:150px}.stage:has(.spots){flex-basis:212px}.stage:has(.spots) .say{top:6px;padding:4px 14px}nav{padding:6px 8px 9px}nav button{min-height:54px;padding:3px 0;font-size:14px}nav button svg{width:29px;height:29px}#goal{min-height:46px;padding:4px 12px}h2{font-size:21px}.box{gap:10px;padding-top:14px}.tm{height:36px}}
 @media(prefers-reduced-motion:reduce){.hero .sp,.hop,.hit,.wob,.go,.ouch,.dash,.dash2,.quake,.tip,nav button.new,.leafy,.peek,.blink,.bob,.twk,.egg>svg,.tap,.tap::before,.nudge .goods,.nudge .purse{animation:none!important}.chip{display:none}.flash{display:none}.tip{background:#ffe07a}}
+#rest:not([hidden]){display:grid;position:fixed;inset:0;z-index:1000;place-items:center;padding:16px;background:var(--deep);grid-template-rows:minmax(0,1fr)}
+#rest .box{padding-bottom:24px}#remaining{font-size:clamp(48px,14vw,68px);font-variant-numeric:tabular-nums;color:var(--leaf);line-height:1.2}
+#remind{position:fixed;top:10%;left:50%;transform:translateX(-50%);width:max-content;max-width:95%;background:var(--paper);padding:10px 16px;border-radius:20px;box-shadow:0 4px 16px #123a3566;font-weight:900;pointer-events:none;z-index:999}
+textarea{width:100%;height:clamp(84px,16vh,160px);resize:none;border:3px solid var(--leaf);border-radius:14px;padding:10px;font:16px/1.4 monospace;color:inherit;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
+#crack{background:none;box-shadow:none;border:0;display:block;margin:auto;height:190px;width:170px}#crack svg,.nest svg{height:100%;max-width:100%}.nest{height:150px;margin:8px auto;display:grid;place-items:center}.nest.in{position:relative}.nest.in:after{content:'';position:absolute;left:50%;bottom:-10px;width:190px;height:62px;transform:translateX(-50%);border:4px solid #123a35;border-radius:24px 24px 95px 95px;background:repeating-linear-gradient(12deg,#d9a45c 0 7px,#b98246 7px 12px)}.nest.in{margin-bottom:22px}#notice:empty{display:none}
 </style></head><body>
 <div id="app"><header><h1>蜥蜴培育遊戲</h1><span class="pill" id="ore"></span><button id="snd" data-a="snd"></button></header>
 <button id="goal" data-a="goal"></button><main id="m"></main><nav id="n" aria-label="主選單"></nav></div>
 <div id="ov" hidden role="dialog" aria-modal="true"></div>
+<div id="remind" role="status" hidden>再玩 2 分鐘，就可以放休息蛋囉！</div>
+<div id="rest" hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="休息時間"></div>
 <script>{
 /* ===== 角色資料：編號就是順序，名稱可直接改 ===== */
 const N='小綠蜥 變色龍 守宮 石龍子 蜥蜴 鬆獅蜥 豹紋守宮 尖頭守宮 藍舌蜥 鱷蜥 綠鬣蜥 黑鬣蜥 沙蜥 角蜥 藍蜥 麝蜥 壁虎 蛇蜥 兩棲蜥 龍蜥 巨蜥 斑蜥 飛蜥 盾蜥 靈豹蜥 蜥蜴王 獨角蜥 短吻蜥 沙漠蜥 雪地蜥 帝王蜥 神聖鬣蜥 黃金蜥 幻影蜥 時空蜥 暗黑蜥 火焰蜥 水晶蜥 雷電蜥 風暴蜥 超級綠鬣蜥 超級飛蜥 超級龍蜥 超級沙蜥 超級盾蜥 超級雪蜥 超級炎蜥 超級水蜥 超級電蜥 超級暗蜥 夢幻蜥 時空龍蜥 體驗蜥 終極蜥 幻想蜥 宇宙蜥 星辰蜥 彩虹蜥 無限蜥 混沌蜥 騎士蜥 忍者蜥 武士蜥 魔導蜥 龍騎蜥 光明蜥 黑暗蜥 天使蜥 惡魔蜥 王者蜥 閃光綠鬣蜥 閃光飛蜥 閃光龍蜥 閃光沙蜥 閃光盾蜥 閃光雪蜥 閃光炎蜥 閃光水蜥 閃光電蜥 閃光暗蜥 霧冠蜥 金葉蜥 青苔蜥 月珠守宮 翠甲蜥 楓葉守宮 箭紋蜥 赤角蜥 紫翼蜥 夜棘蜥 鐮尾蜥 峽谷蜥 鎧鱗蜥 帆背蜥 孔雀蜥 海浪蜥 熔紋蜥 雪峰蜥 晶脊蜥 炎傘蜥'.split(' ');
@@ -169,10 +176,13 @@ const ZS=[1,11,21,31,41,51,61,71,81,88,95,101],zi=i=>ZS.findIndex((a,k)=>i>=a&&i
 const rar=i=>i<81?Math.floor((i-1)/10):[2,5,8][zi(i)-8],atk=(i,l)=>4+l*2+rar(i)*2,hp=(i,l)=>20+l*6+rar(i)*5,need=l=>l<15?2+Math.floor(l/2):9+Math.floor((l-15)/10),tier=l=>l<5?0:l<10?1:2;
 /* ===== 存檔（只存在這台裝置） ===== */
 const K='lizard-game-v1',fresh=()=>({food:[5,0,0],ore:0,egg:6,pets:{},lead:0,mine:0,week:'',snd:true,q:0,me:'',pals:[],nick:{}});
-let S=fresh();try{S={...S,...JSON.parse(localStorage.getItem(K)||'{}')}}catch{}
+let S=fresh();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
-let noSave=false;const far=()=>S.far=Math.max(S.far||1,top()),isOpen=i=>far()>=AREA[i].lv||i<3&&S.mine>=i;
-const save=()=>{far();try{localStorage.setItem(K,JSON.stringify(S));noSave=false}catch{noSave=true}};
+let noSave=false,lastRaw=null;const far=()=>S.far=Math.max(S.far||1,top()),isOpen=i=>far()>=AREA[i].lv||i<3&&S.mine>=i;
+const save=(resting=false)=>{far();try{
+ /* 休息時，舊分頁不要蓋掉別頁的新紀錄 */
+ if(resting&&localStorage.getItem(K)!==lastRaw)return;
+ const raw=JSON.stringify(S);localStorage.setItem(K,raw);lastRaw=raw;noSave=false}catch{noSave=true}};
 const $=s=>document.querySelector(s),R=n=>Math.floor(Math.random()*n),pick=a=>a[R(a.length)];
 let tab='home',area=0,mine=Math.min(S.mine,3),hits=0,msg='',T=null,B=null,busy=false,P=null;
 const own=i=>!!S.pets[i],ids=()=>Object.keys(S.pets).map(Number).sort((a,b)=>S.pets[b].lv-S.pets[a].lv||a-b);
@@ -285,7 +295,7 @@ const tidy=t=>[...String(t||'').trim()].slice(0,8).join('');
 /* 移動指針：停在中間最好 */
 function timer(){T={x:0,t:performance.now(),sp:T?.sp||1.5};}
 const tmHtml='<div class="tm" aria-hidden="true"><b style="left:24%;width:52%"></b><b style="left:41%;width:18%"></b><i></i></div>';
-function tick(t){if(T){const u=(t-T.t)/1000/T.sp%1;T.x=u<.5?u*2:2-u*2;const e=$('.tm i');if(e)e.style.left=T.x*100+'%'}requestAnimationFrame(tick)}requestAnimationFrame(tick);
+function tick(t){if(T&&!paused){const u=(t-T.t)/1000/T.sp%1;T.x=u<.5?u*2:2-u*2;const e=$('.tm i');if(e)e.style.left=T.x*100+'%'}requestAnimationFrame(tick)}requestAnimationFrame(tick);
 const grade=()=>{const d=Math.abs(T.x-.5);return d<.09?2:d<.26?1:0};
 /* ===== 畫面 ===== */
 const V={
@@ -295,7 +305,7 @@ home(){if(S.egg>0)return`<div class="stage">${bg('home')}<button class="hero egg
 wild(){const q=want();if(clue?.includes('tre')&&q?.a!=area)clue=null;if(!clue)deal();return`<div class="stage s-${AREA[area].s}">${bg(AREA[area].s)}<div class="spots">${clue.map((k,i)=>`<button data-a="look" data-i="${i}" class="b-${k}" aria-label="查看有${cl(k)}的草叢">${bush(k)}<small>${cl(k)}</small></button>`).join('')}</div><p class="say">${msg||(q?q.a!=area?`${q.n}要到${AREA[q.a].n}找`:clue.includes('tre')?`看到${q.n}了！快點它`:`${q.n}還沒出現，先看看別的草叢`:S.lead?'有東西在動！點一點，看看誰躲在裡面':'先回家把蛋孵出來，再來探險')}</p></div><div class="panel"><div class="area">${AREA.map((a,i)=>`<button data-a="area" data-i="${i}" aria-pressed="${i==area}" class="${isOpen(i)?'':'shut'}"><span class="th">${bg(a.s)}</span>${a.n}${isOpen(i)?'':`<small>${a.lv} 級開放</small>`}</button>`).join('')}</div><h2>在${AREA[area].n}能遇到</h2><div class="list">${AREA[area].w.map(i=>`<div class="card ${own(i)?'':'no'}">${sp(i,own(i)?'':'un')}${own(i)?N[i-1]:'？？？'}</div>`).join('')}</div></div>`},
 mine(){const m=MINE[mine],lock=mine==S.mine;return`<div class="stage">${bg('cave')}<button class="rock" data-a="dig" aria-label="敲石頭">${rock(hits)}</button><div class="helper">${S.lead?sp(S.lead):''}</div><p class="say">${msg||(!S.lead?'先回家把蛋孵出來，再來挖礦':lock?'敲敲看，裡面好像有聲音':'點石頭挖水晶')}</p></div><div class="panel"><h2>${m.n}</h2><p>${lock?'還沒打通。強大的守護蜥蜴可能躲在裡面。':`已經打通，每敲開一顆得到 ${2+mine} 個水晶。`}</p><div class="mines">${MINE.map((x,i)=>`<button data-a="mine" data-i="${i}" aria-pressed="${i==mine}" class="${i>S.mine?'lock':''}">${x.n}${i>S.mine?'<small>未開放</small>':''}</button>`).join('')}</div></div>`},
 event(){const d=today(),big=!d.won,f=foe(),id=big?d.id:f,lk=S.mine<1;return`<div class="stage">${bg('event')}<div class="hero ${big?'gold':''}">${sp(id)}</div><p class="say">${big?`今天的${ZONE[zi(id)]}蜥蜴出現了！`:'新的對手來了！'}</p></div><div class="panel"><h2>${N[id-1]}</h2><p>${big?`只有今天會來！打贏有 ${10+bonus()} 個水晶${own(id)?'':'，牠還會加入你的圖鑑'}。`:`打贏有 ${5+bonus()} 個水晶${own(id)?'':'，牠還會加入你的圖鑑'}。明天會有新的厲害蜥蜴！`}</p>${lk?btn('evt','先打贏碎石洞才能參加','lock'):big?btn('evd','挑戰牠！','r')+btn('evt','先跟'+N[f-1]+'練習','b'):btn('evt','組隊挑戰','r')}</div>`},
-dex(){const n=cnt(),k=TITLE.filter(x=>n>=x[0]).length-1,nx=TITLE[k+1];return`<div class="panel"><div class="kv"><h2>蜥蜴圖鑑</h2><h2>${n} / ${OPEN}</h2></div>${bar(n,OPEN)}<p><b>稱號：${TITLE[k][1]}</b>${nx?`<br>再收集 ${nx[0]-n} 隻，就能成為「${nx[1]}」`:''}</p>${ZONE.map((z,q)=>`<h2>${z}蜥蜴區</h2><div class="list lazy">${Array.from({length:ZS[q+1]-ZS[q]},(_,k)=>ZS[q]+k).map(i=>i>94&&!own(i)?`<div class="card no hid"><b>？</b>隱藏版<small>${i} 號</small></div>`:own(i)?card(i,`${i} 號・等級 ${S.pets[i].lv}<span class="star"> ${star(S.pets[i].lv)}</span>`,'','info'):`<div class="card no">${sp(i,'un')}？？？<small>${i} 號</small></div>`).join('')}</div>`).join('')}${btn('reset','全部重新開始','b')}</div>`}};
+dex(){const n=cnt(),k=TITLE.filter(x=>n>=x[0]).length-1,nx=TITLE[k+1];return`<div class="panel"><div class="kv"><h2>蜥蜴圖鑑</h2><h2>${n} / ${OPEN}</h2></div>${bar(n,OPEN)}<p><b>稱號：${TITLE[k][1]}</b>${nx?`<br>再收集 ${nx[0]-n} 隻，就能成為「${nx[1]}」`:''}</p>${ZONE.map((z,q)=>`<h2>${z}蜥蜴區</h2><div class="list lazy">${Array.from({length:ZS[q+1]-ZS[q]},(_,k)=>ZS[q]+k).map(i=>i>94&&!own(i)?`<div class="card no hid"><b>？</b>隱藏版<small>${i} 號</small></div>`:own(i)?card(i,`${i} 號・等級 ${S.pets[i].lv}<span class="star"> ${star(S.pets[i].lv)}</span>`,'','info'):`<div class="card no">${sp(i,'un')}？？？<small>${i} 號</small></div>`).join('')}</div>`).join('')}${btn('backup','備份我的紀錄')}${btn('reset','全部重新開始','b')}</div>`}};
 function draw(){if(B)return;const top=tab=='dex'?$('#m').scrollTop:0;$('#m').innerHTML=V[tab]();$('#m').scrollTop=top;hud()}
 /* 下方選單的圖：每個都有臉（小總監的想法：要可愛、看得出可以點） */
 const face=(x,y,w=7)=>`<g fill="#123a35"><circle cx="${x-w}" cy="${y}" r="2.6"/><circle cx="${x+w}" cy="${y}" r="2.6"/></g><g fill="#fff"><circle cx="${x-w+.9}" cy="${y-.9}" r=".9"/><circle cx="${x+w+.9}" cy="${y-.9}" r=".9"/></g><path d="M${x-3} ${y+3}q3 3.4 6 0" fill="none" stroke="#123a35" stroke-width="2" stroke-linecap="round"/><g fill="#ff7f7f" opacity=".75"><circle cx="${x-w-3}" cy="${y+4}" r="2"/><circle cx="${x+w+3}" cy="${y+4}" r="2"/></g>`;
@@ -327,7 +337,7 @@ function fight(){const t=P.team.map(i=>({i,l:S.pets[i].lv}));if(P.ally)t.push(ai
 function bars(){$('#eh').textContent=`${Math.max(0,B.e)} / ${B.hp}`;$('#hh').textContent=`${Math.max(0,B.h)} / ${B.H}`;$('#eb').style.width=Math.max(0,B.e/B.hp*100)+'%';$('#hb').style.width=Math.max(0,B.h/B.H*100)+'%';const s=$('#sup');const u=S.ult||0;s.disabled=B.g<4&&!u;s.classList.toggle('candy',B.g<4&&u>0);s.textContent=B.g>3?'合體技！':u?`絕招！剩 ${u}`:`合體技 ${B.g}/4`}
 const anim=(q,c)=>document.querySelectorAll(q).forEach((e,i)=>setTimeout(()=>{e.classList.add(c);setTimeout(()=>e.classList.remove(c),520)},i*90)),log=t=>$('#lg').innerHTML=`<b>${t}</b>`;
 /* 戰鬥演出：fx 在舞台上放一個特效，時間到自動移除 */
-const wait=m=>new Promise(r=>setTimeout(r,m));
+const wait=m=>new Promise(r=>setTimeout(()=>{if(paused)resumeTurn=r;else r()},m));
 const fx=(c,h='',ms=900,st='')=>{const g=$('.stage');if(!g)return;const e=document.createElement('span');e.className=c;e.innerHTML=h;e.style.cssText=st;e.setAttribute('aria-hidden','true');g.append(e);setTimeout(()=>e.remove(),ms)};
 const who=(t,c='')=>fx('who '+c,t,1150);
 const BOOM='<svg viewBox="0 0 100 100"><path d="M50 2 61 30 90 14 74 42 99 54 71 62 82 92 54 74 36 98 34 70 4 78 24 54 1 36 32 34 26 6 45 28Z" fill="#ff8a2c" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M50 26 57 41 74 38 64 52 73 66 56 63 47 77 43 61 27 60 38 49 31 34 46 41Z" fill="#fff2a8"/></svg>';
@@ -355,7 +365,7 @@ function ready(){const b=B,tri=$('.tri');
  $('.foe').classList.toggle('up',b.up);$('[data-a=def]').classList.toggle('tip',b.up);tri.classList.remove('off');busy=false}
 /* 復原藥膏（小總監的想法）：快輸的時候問要不要用，用了整隊補滿，繼續打同一隻 */
 function askHeal(){const b=B;beep([300,220],.2);box(`<h2>大家都沒力氣了！</h2><div class="tre">${GOODS[6]}</div><p><b>要用復原藥膏嗎？</b></p><p>整隊體力會補滿，繼續跟${N[b.id-1]}戰鬥！<br>對方還有 ${b.e} 體力，你有 ${S.heal} 個藥膏。</p><div class="row">${btn('lose','不用了','b')}${btn('heal','用藥膏！')}</div>`)}
-function end(win){const b=B;B=null;T=null;busy=false;msg='';let t='';
+function end(win){if(memory?.end)queueMicrotask(()=>restTick());const b=B;B=null;T=null;busy=false;msg='';let t='';
  if(win){beep([523,659,784,1047],.13);const isNew=!own(b.id);if(b.evt){if(b.day)S.week=b.day;const o=(b.day?10:5)+bonus();S.ore+=o;t=`得到 ${o} 個水晶。`;if(isNew)join(b.id,5);if(!b.day)roll()}
   else{const m=b.m;if(m==S.mine)S.mine++;S.ore+=6+m*3;join(b.id,3+m*3);hits=0;t=`得到 ${6+m*3} 個水晶，${MINE[m].n}打通了！`+(m<2?`野外新地區「${AREA[m+1].n}」也開放了。`:'')}
   /* 打贏對戰，戰鬥蜥蜴有時會跟來；最多連續 3 場沒有，第 4 場一定有 */
@@ -399,7 +409,70 @@ const eggLeft=()=>newIn(1,9),eggNew=()=>newIn(81,87);
 /* ===== 按鈕動作 ===== */
 const egg1=()=>box(`<h2>先把蛋孵出來</h2><div style="height:150px">${egg(S.egg)}</div><p>你還沒有蜥蜴夥伴。回家一直點蛋，孵出來就能一起冒險。</p>${btn('tab','回家孵蛋','','data-i="home"')}`);
 const locked=(t,i)=>{if(!S.lead)return egg1();const m=MINE[S.mine];box(`<h2>${t}還沒開放</h2>${sp(m.id)}<p>${i==S.mine?`先到礦坑打贏「${m.n}」的${N[m.id-1]}，就會開放。`:`要打贏「${MINE[i].n}」才會開放。先從「${m.n}」的${N[m.id-1]}開始挑戰吧！`}</p><div class="row">${btn('shut','知道了','b')}${btn('tab','去礦坑','','data-i="mine"')}</div>`)};
+/* 只取遊戲認得的欄位 */
+const PREV='lizard-game-prev',KEEP='lizard-game-keep',readKey=k=>{try{return localStorage.getItem(k)}catch{return null}},putKey=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}};
+function clean(x){
+ const ok=b=>{if(!b)throw Error()},obj=v=>{ok(v&&typeof v=='object'&&!Array.isArray(v));return v},arr=v=>{ok(Array.isArray(v));return v},
+ num=(v,m=Number.MAX_SAFE_INTEGER,l=0)=>{ok(Number.isInteger(v)&&v>=l&&v<=m);return v},id=v=>num(v,100,1),
+ key=k=>{ok(String(id(+k))===k);return k},str=(v,m=32)=>{ok(typeof v=='string'&&[...v].length<=m);return v},
+ pal=c=>{ok(dec(str(c,5)));return c},gift=c=>{ok(/^\d{10}$/.test(str(c,10)));return c};
+ const s=fresh();obj(x);ok(arr(x.food).length==3);s.food=x.food.map(v=>num(v));
+ for(const [k,p] of Object.entries(obj(x.pets))){const a=s.pets[key(k)]={lv:id(obj(p).lv),xp:num(p.xp)};
+  if(Number.isInteger(p.t)&&TRE[p.t])a.t=p.t}
+ s.lead=num(x.lead,100);ok(s.lead?s.pets[s.lead]:!Object.keys(s.pets).length);
+ /* 次要欄位有問題就略過那一格，蜥蜴和水晶照樣拿回來 */
+ const opt=f=>{try{f()}catch{}},list=(k,f)=>{if(Array.isArray(x[k])){s[k]=[];for(const v of x[k])opt(()=>s[k].push(f(v)))}};
+ for(const k of ['ore','heal','ult','dry','gn'])if(k in x)opt(()=>s[k]=num(x[k]));
+ opt(()=>s.mine=num(x.mine,MINE.length));opt(()=>s.egg=num(x.egg,6));if('ek'in x)opt(()=>s.ek=num(x.ek,1));
+ if('far'in x)opt(()=>s.far=num(x.far,100));if('q'in x)opt(()=>s.q=num(x.q,Q.length));
+ if(typeof x.snd=='boolean')s.snd=x.snd;
+ for(const k of ['week','rd'])if(k in x)opt(()=>s[k]=str(x[k]));if(x.me)opt(()=>s.me=pal(x.me));
+ list('pals',v=>({c:pal(obj(v).c),n:str(v.n)}));
+ if('nick'in x)opt(()=>{for(const [k,n] of Object.entries(obj(x.nick)))opt(()=>s.nick[key(k)]=str(n,8))});
+ if('seen'in x)opt(()=>{obj(x.seen);s.seen={};for(const k of ['home','wild','mine','event','dex'])if(x.seen[k])s.seen[k]=1});
+ for(const k of ['day','foe'])if(k in x)opt(()=>{const v=obj(x[k]),o={id:id(v.id)};if(k=='day'||'k'in v)o.k=str(v.k);s[k]=o});
+ list('last',id);list('got',gift);list('sent',v=>({i:id(obj(v).i),n:str(v.n),c:gift(v.c)}));
+ if(!s.lead&&!s.egg)s.egg=6;return s
+}
+function loadGame(){
+ try{navigator.storage?.persist?.()?.catch(()=>{})}catch{}
+ const raw=lastRaw=readKey(K);if(raw===null)return;
+ /* 玩家自己的存檔一律照原樣讀，不因為某一格怪怪的就整份丟掉；嚴格檢查只用在貼上的備份碼 */
+ try{const x=JSON.parse(raw);if(!x||typeof x!='object'||!x.pets||typeof x.pets!='object')throw Error();S={...fresh(),...x};
+  const d=new Date().toDateString();if(cnt()&&readKey(KEEP+'-day')!=d&&putKey(KEEP,raw))putKey(KEEP+'-day',d)
+ }catch{putKey('lizard-game-bad',raw);try{const copy=readKey(KEEP);const y=JSON.parse(copy);if(!y?.pets)throw Error();S={...fresh(),...y};if(putKey(K,copy))lastRaw=copy}catch{}}
+ mine=Math.min(S.mine,3)
+}
+const remember=()=>!cnt()||putKey(PREV,JSON.stringify(S));
+function encodeSave(s){
+ let a='';for(const b of new TextEncoder().encode(JSON.stringify(s)))a+=String.fromCharCode(b);
+ const c=btoa(a).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return 'LZ1.'+c+'.'+hsh(c).toString(36)
+}
+function decodeSave(t){
+ if(t.length>60000)throw Error();
+ const m=/^LZ1\.([\w-]+)\.([a-z0-9]+)$/.exec(t.replace(/\s/g,''));if(!m||hsh(m[1]).toString(36)!=m[2])throw Error();
+ const a=atob(m[1].replace(/-/g,'+').replace(/_/g,'/'));
+ return clean(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(a,c=>c.charCodeAt(0)))))
+}
+let pending=null;
+function compareSave(prev){
+ try{pending=prev?clean(JSON.parse(readKey(PREV))):decodeSave($('#paste').value)}
+ catch{pending=null;$('#notice').innerHTML='<span role="alert" class="warn">讀不到這份紀錄，請看看備份碼有沒有貼完整。</span>';return}
+ const p=Object.values(pending.pets);
+ box(`<h2>要換成這份紀錄嗎？</h2><p>現在：${cnt()} 隻、最高 ${top()} 級<br>備份：${p.length} 隻、最高 ${Math.max(0,...p.map(v=>v.lv))} 級</p><p>拿回後，現在的紀錄會被換掉。</p><p id="notice" role="alert"></p><div class="row">${btn('backup','取消','b')}${btn('restore','確定拿回')}</div>`)
+}
 const A={
+backup(){pending=null;box(`<h2>備份我的紀錄</h2><p>把這串備份碼存在記事本。換手機或紀錄不見時，可以拿回來。</p><textarea readonly id="backup" aria-label="備份碼"></textarea>${btn('copySave','複製備份碼')}<p id="notice" role="status" class="good"></p>${btn('pasteSave','拿回紀錄','b')}${readKey(PREV)?btn('previous','找回上一份紀錄','b'):''}${btn('shut','關閉','b')}`);$('#backup').value=encodeSave(S)},
+async copySave(){const e=$('#backup'),p=$('#notice');let ok=true;
+ try{await navigator.clipboard.writeText(e.value)}catch{if(!e.isConnected)return;e.focus();e.select();e.setSelectionRange(0,e.value.length);try{ok=document.execCommand('copy')}catch{ok=false}}
+ p.textContent=ok?'複製好了！':'請長按備份碼，選「複製」。'},
+pasteSave(){box(`<h2>拿回紀錄</h2><label for="paste">在下面貼上備份碼</label><textarea id="paste" spellcheck="false" autocapitalize="off"></textarea><p id="notice"></p><div class="row">${btn('backup','回去','b')}${btn('verify','查看紀錄')}</div>`)},
+verify(){compareSave(false)},previous(){compareSave(true)},
+restore(){if(!pending)return;const raw=JSON.stringify(pending),prev=readKey(PREV);
+ if(!remember()||!putKey(K,raw)){if(prev!==null)putKey(PREV,prev);$('#notice').textContent='裝置存不下紀錄，請先清出空間再試。';return}
+ lastRaw=raw;
+ S=pending;pending=G=clue=null;miss=area=0;mine=Math.min(S.mine,3);noSave=false;A.tab('home')},
+
 goal(){const g=Q[S.q];if(!g)return;if(g[1]()<g[2]){A.tab(g[3]);if(g[3]=='mine')hud();return}S.ore+=g[4];S.q++;save();beep([523,659,784,1047],.09);draw();const x=Q[S.q];box(`<h2>目標完成！</h2>${S.lead?sp(S.lead,'hop'):''}<p>得到 ${g[4]} 個水晶。${x?`<br><b>下一個目標：${x[0]}</b>`:'<br>所有目標都完成了，你是真正的蜥蜴大師！'}</p>${btn('shut','好！')}`)},
 tab(i){shut();P=F=T=null;if(i=='mine')mine=Math.min(S.mine,3);tab=i;msg='';hits=0;draw();$('#m').scrollTop=0},snd(){S.snd=!S.snd;save();hud();beep(600)},shut(){shut();F=T=P=null;draw()},
 egg(){S.egg--;beep(300+(6-S.egg)*60);if(S.egg<=0){const i=pick(S.ek&&eggNew().length?eggNew():eggLeft().length?eggLeft():eggNew());join(i);S.lead=i;S.egg=S.ek=0;clue=null;save();draw();beep([523,659,784],.13);box(`<h2>${N[i-1]}誕生了！</h2>${sp(i,'hop')}<p>圖鑑 ${i} 號，${ZONE[zi(i)]}蜥蜴。餵牠吃東西，帶牠去冒險吧！</p><div class="row">${btn('name','取名字','b',`data-i="${i}"`)}${btn('shut','一起出發')}</div>`)}else{save();draw();$('.hero').classList.add('wob');for(let i=0;i<7;i++)fx('chip','',650,`--x:${(i-3)*34+R(20)-10}px;--y:${-50-R(70)}px;--r:${R(360)}deg`)}},
@@ -448,14 +521,70 @@ name(i){box(`<h2>幫牠取名字</h2>${sp(i)}<label for="nick">最多 8 個字�
 nameok(i){const t=tidy($('#nick').value);if(t)S.nick[i]=t;else delete S.nick[i];save();beep([600,900],.08);draw();A.info(i)},
 fight(){if(P?.team.length)fight()},atk(){turn('atk')},def(){turn('def')},sup(){if(B?.g>3||S.ult>0)turn('sup')},
 info(i){i=+i;const p=S.pets[i];box(`<h2>${nm(i)}</h2>${sp(i)}<p>${i} 號 ${N[i-1]}・${ZONE[zi(i)]}・等級 ${p.lv}<br>攻擊 ${atk(i,p.lv)}　體力 ${hp(i,p.lv)}</p><div class="row">${btn('name','取名字','b',`data-i="${i}"`)}${cnt()>1?btn('gift','送給朋友','b',`data-i="${i}"`):''}</div><div class="row">${btn('shut','關閉','b')}${btn('lead','帶牠回家','',`data-i="${i}"`)}</div>`)},
-reset(){box(`<h2>真的要重新開始？</h2><p>所有蜥蜴和水晶都會消失，不能復原。你的夥伴碼和夥伴選單會留著。</p><div class="row">${btn('shut','不要')}${btn('wipe','全部清除','r')}</div>`)},
-wipe(){S={...fresh(),me:me(),pals:S.pals,got:S.got,gn:S.gn,sent:S.sent};save();area=mine=0;tab='home';A.shut()}};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||!b.dataset.a)return;const a=b.dataset.a,n=rang;A[a]?.(b.dataset.i);
+reset(){box(`<h2>真的要重新開始？</h2><p>蜥蜴和水晶會重新開始，夥伴碼和夥伴選單會留著。後悔的話，可以到「備份我的紀錄」找回上一份。</p><div class="row">${btn('shut','不要')}${btn('wipe','全部清除','r')}</div>`)},
+wipe(){if(!remember())return box(`<p role="alert">存不下上一份紀錄，請先清出空間再試。</p>${btn('shut','知道了')}`);S={...fresh(),me:me(),pals:S.pals,got:S.got,gn:S.gn,sent:S.sent};save();area=mine=0;tab='home';A.shut()}};
+document.addEventListener('click',e=>{if(paused)return;const b=e.target.closest('[data-a]');if(!b||b.disabled||!b.dataset.a)return;const a=b.dataset.a,n=rang;A[a]?.(b.dataset.i);
  /* 沒有專屬音效的按鈕，補一個共用的聲音：關閉往下、打開往上、提醒較低 */
  if(rang==n&&a!='snd'&&!(busy&&/^(atk|def|sup)$/.test(a)))$('#ov [role=alert]')||b.classList.contains('lock')?beep([260,200],.09):/^(shut|palback)$/.test(a)?beep([620,460],.05):a=='fight'?beep([392,523,659],.09,'square'):beep([520,680],.05)});
-if(!S.lead&&S.egg<=0)S.egg=6;
+/* 玩 PLAY 分鐘，休息 REST；各分頁共用上次遊玩時間 */
+const RK='lizard-game-rest',MIN=60000,PLAY=30,REST=15*MIN,screenRest=$('#rest');
+let memory=null,offline=false,paused=false,readyPlay=false,freezeAt=0,resumeTurn=null,activeFrom=Date.now();
+function restTick(start=false){
+ if(document.hidden&&!start)return;
+ const now=Date.now(),valid=v=>Number.isFinite(v)&&v>=0?v:0;
+ let r=memory;
+ if(!offline)try{r=JSON.parse(localStorage.getItem(RK))}catch{if(!r)r={}}
+ let u=valid(r?.u),t=valid(r?.t),end=Math.min(valid(r?.end),now+REST);
+ let p=r?.p?1:0,g=r?.g?1:0;
+ if(end&&end<=now){u=end=0;t=now}
+ else if(!end&&!paused&&!g&&!document.hidden){
+  if(now-t>=REST){u=0;t=now}
+  const before=u;u+=Math.max(0,Math.min(now-Math.max(t,activeFrom),2000));t=now;
+  if(before<(PLAY-2)*MIN&&u>=(PLAY-2)*MIN){const e=$('#remind');e.hidden=false;setTimeout(()=>e.hidden=true,5000)}
+  if(u>=PLAY*MIN){end=now+REST;p=0;g=1}
+ }
+ if(!end&&paused&&readyPlay&&!valid(r?.end))return;
+ memory={u,t,end,p,g};if(!offline&&!putKey(RK,JSON.stringify(memory)))offline=true;
+ if(end&&B&&!paused&&end-now>REST-3*MIN)return;
+ if(!end&&!paused&&!valid(r?.end)&&!g)return;
+ if(!paused){
+  paused=true;freezeAt=performance.now();save(true);$('#remind').hidden=true;
+  $('#app').inert=$('#ov').inert=true;screenRest.hidden=false;screenRest.focus()
+ }
+ if(!end){
+  readyPlay=true;
+  if(g){screenRest.innerHTML=`<div class="box"><h2>休息好了！</h2><button id="crack" class="wob" aria-label="點蛋孵化">${egg(1)}</button><p><b>蛋在動了，點點看！</b></p></div>`;$('#crack').onclick=openRest;$('#crack').focus()}
+  else restDone('<h2>休息好了！</h2>');
+  return
+ }
+ readyPlay=false;
+ if(!$('#remaining')){
+  screenRest.innerHTML=`<div class="box"><h2>${p?'噓，蛋在睡覺':'休息時間到了！'}</h2><div class="nest${p?' in':''}">${egg(6)}</div><p>${p?`<b>${gold()?'今天的蜥蜴蛋':'水晶蛋'}正在長大。</b><br>去喝水、動一動，時間到再回來孵！`:`<b>把蛋放進窩裡，牠要安靜睡 ${REST/MIN} 分鐘。</b>`}</p>${p?'':'<button id="place">把蛋放進窩裡</button>'}<b id="remaining" role="timer"></b><p><small>${noSave?'這台裝置無法存檔，請不要關掉遊戲。':'紀錄都存好了，不會不見。'}</small></p></div>`;
+  const e=$('#place');if(e)e.onclick=()=>{let v=memory;try{v=JSON.parse(localStorage.getItem(RK))||v}catch{}memory={...v,p:1};putKey(RK,JSON.stringify(memory));beep([523,440,392],.2,'sine');screenRest.innerHTML='';restTick()}
+ }
+ const n=Math.ceil((end-now)/1000);$('#remaining').textContent=[Math.floor(n/60),n%60].map(v=>String(v).padStart(2,'0')).join(':')
+}
+/* 休息蛋：每天第一顆孵出蜥蜴，之後是水晶蛋，這樣不會為了拿蜥蜴一直玩 */
+const restEgg=()=>newIn(1,30),gold=()=>S.lead&&S.rd!=new Date().toDateString()&&restEgg().length>0;
+function restDone(h){screenRest.innerHTML=`<div class="box">${h}<button id="resume">繼續玩</button></div>`;
+ $('#resume').onclick=()=>{restTick();if(!readyPlay)return;
+  if(T)T.t+=performance.now()-freezeAt;
+  paused=readyPlay=$('#app').inert=$('#ov').inert=false;screenRest.hidden=true;screenRest.innerHTML='';
+  activeFrom=Date.now();resumeTurn?.();resumeTurn=null;if(!B&&$('#ov').hidden)draw()};
+ $('#resume').focus()}
+function openRest(){let v=memory;try{v=JSON.parse(localStorage.getItem(RK))||v}catch{}
+ if(!v.g)return restDone('<h2>休息好了！</h2>');
+ memory={...v,g:0,p:0};putKey(RK,JSON.stringify(memory));
+ if(!B&&readKey(K)!==lastRaw&&readKey(K))loadGame();
+ let h;if(gold()){const i=pick(restEgg());join(i);S.rd=new Date().toDateString();h=`<h2>${N[i-1]}誕生了！</h2>${sp(i,'hop')}<p>圖鑑 ${i} 號。謝謝你讓牠好好睡！</p>`}
+ else{S.ore+=10;h=`<h2>水晶蛋打開了！</h2><div class="nest">${ico.gem}</div><p><b>得到 10 個水晶！</b></p>`}
+ save();hud();beep([523,659,784,1047],.13);restDone(h)}
+loadGame();restTick(true);setInterval(()=>restTick(),1000);
+document.addEventListener('visibilitychange',()=>{activeFrom=Date.now();restTick()});
+addEventListener('storage',e=>{if(e.key==RK&&!document.hidden){let end;try{end=JSON.parse(e.newValue)?.end}catch{}if(!!end!==!!memory?.end)restTick()}});
+
 /* 有新版就自動換上，不等手機的舊畫面過期；戰鬥或視窗打開時不打斷 */
-const VER='20261219r',fresher=async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^\w{9,12}$/.test(v)&&v!=VER&&!B&&!P&&!F&&$('#ov').hidden&&!location.search.includes(v))location.replace('?v='+v)}catch{}};
+const VER='20261220a',fresher=async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^\w{9,12}$/.test(v)&&v!=VER&&!paused&&!B&&!P&&!F&&$('#ov').hidden&&!location.search.includes(v))location.replace('?v='+v)}catch{}};
 if(location.hostname.endsWith('github.io')){fresher();document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresher()})}
 if(hot?.ready)hot.ready(d=>{if(d?.food)S={...S,...d};draw()});else draw();
 }</script></body></html>
