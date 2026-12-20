@@ -160,6 +160,10 @@ textarea{width:100%;height:clamp(84px,16vh,160px);resize:none;border:3px solid v
 .arena{flex-basis:145px}.arena+.panel{gap:8px;padding:10px 14px 16px}
 .nest>span{font-size:78px}.closet .foot{z-index:3}.mirror{overflow:clip}.outfit svg{height:28px}.mycode.outfit{padding-block:3px}
 .sizes .row button,.tabs button{flex:1 1 0;padding-inline:4px}
+.garden{display:flex;align-items:center;justify-content:center;gap:10px;font-size:20px;padding:4px}.garden svg{width:48px}.garden small{font-size:15px}
+.stage.field:has(.spots){flex-basis:clamp(206px,33vh,290px)}.field .spots button{min-width:0;flex:1;max-width:clamp(114px,21vh,190px)}
+.field .say{font-size:15px;padding:6px 10px;top:7px}.field small{font-variant-numeric:tabular-nums;padding:2px 8px}
+.panel.seeds{padding:10px 14px 14px;gap:9px}.seeds svg{display:block;width:48px;margin:auto}.seeds button[aria-pressed=true]{outline:3px solid #236843}.seeds button:disabled svg{opacity:.5}
 </style></head><body>
 <div id="app"><header><h1>蜥蜴培育遊戲</h1><span class="pill" id="ore"></span><button id="snd" data-a="snd"></button></header>
 <button id="goal" data-a="goal"></button><main id="m"></main><nav id="n" aria-label="主選單"></nav></div>
@@ -181,9 +185,9 @@ const avg3=()=>{const l=ids().map(i=>S.pets[i].lv).sort((a,b)=>b-a);return[0,1,2
 /* 數值公式 */
 /* 小總監設計的 20 隻：81～87 彩蛋孵出、88～94 打贏對戰跟來、95～100 隱藏版（躲在特定領域的草叢）；ZS＝圖鑑每一區從幾號開始 */
 const ZS=[1,11,21,31,41,51,61,71,81,88,95,101],zi=i=>ZS.findIndex((a,k)=>i>=a&&i<ZS[k+1]),HID={2:95,3:96,4:97,5:98,6:99,7:100},newIn=(a,b)=>Array.from({length:b-a+1},(_,k)=>a+k).filter(i=>!own(i)),wide=i=>[86,87,91,92,93,94,95,96,98,100].includes(i);
-const rar=i=>i<81?Math.floor((i-1)/10):[2,5,8][zi(i)-8],atk=(i,l)=>4+l*2+rar(i)*2,hp=(i,l)=>20+l*6+rar(i)*5,need=l=>l<15?2+Math.floor(l/2):9+Math.floor((l-15)/10),tier=l=>l<5?0:l<10?1:2;
+const rar=i=>i<81?Math.floor((i-1)/10):[2,5,8][zi(i)-8],atk=(i,l)=>4+l*2+rar(i)*2,hp=(i,l)=>20+l*6+rar(i)*5,need=l=>l<5?2+Math.floor(l/2):l,tier=l=>l<5?0:l<10?1:2;
 /* ===== 存檔（只存在這台裝置） ===== */
-const K='lizard-game-v1',fresh=()=>({food:[5,0,0],ore:0,egg:6,pets:{},lead:0,mine:0,week:'',snd:true,q:0,me:'',pals:[],nick:{}});
+const K='lizard-game-v1',fresh=()=>({farm:[null,null,null],food:[5,0,0],ore:0,egg:6,pets:{},lead:0,mine:0,week:'',snd:true,q:0,me:'',pals:[],nick:{}});
 let S=fresh();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 let noSave=false,lastRaw=null;const far=()=>S.far=Math.max(S.far||1,top()),isOpen=i=>far()>=AREA[i].lv||i<3&&S.mine>=i;
@@ -264,7 +268,7 @@ const IT={5:['金幣','coin'],10:['鑽石','gem'],15:['高級飼料','bowl','#e8
 81:['超級進化石','tube'],82:['金幣','coin'],83:['遠古寶箱','box','#a5743f'],84:['時空之珠','orb','#3f6fe8','#a9c8ff'],85:['火焰龍魂','fire'],86:['傳說招募券','tic','#9a6bf0'],87:['鑽石','gem'],88:['榮耀勳章','wing','#4fc3f7'],89:['極光水晶','hex','#6be8c0'],90:['神話寶箱','box','#d0603a'],91:['寵物之眼','eye'],92:['金幣','coin'],93:['稀有拼圖','puz'],94:['星光徽章','star'],95:['巔峰王冠','wcrown','#4fc3f7'],96:['龍之寶珠','orb','#d8322a','#ffb347'],97:['鑽石','gem'],98:['至尊寶箱','box','#8a3f6a'],99:['彩虹寶石','hex','#ff9dd8'],100:['最強王者徽章','wing','#8b5cf0']};
 const trs=q=>`<g stroke="#123a35" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${q.d}</g>`,tre=q=>`<svg viewBox="0 0 64 64" aria-hidden="true">${trs(q)}</svg>`;
 /* 現在的夥伴想要的東西（沒有就是 null）；寶箱找到後還會有水晶 */
-const want=()=>{const p=S.pets[S.lead];if(!p||p.lv>=MAX||p.xp<need(p.lv))return null;const q=TRE[p.t||0],i=IT[p.lv+1];return i?{n:i[0],a:q.a,d:D[i[1]](i[2],i[3]),ore:i[1]!='box'?0:p.lv<71?10:30}:q};let miss=0;
+const want=()=>{const p=S.pets[S.lead];if(!p||p.lv>=MAX||(p.t==null&&p.xp<need(p.lv)))return null;const q=TRE[p.t||0],i=IT[p.lv+1];return i?{n:i[0],a:q.a,d:D[i[1]](i[2],i[3]),ore:i[1]!='box'?0:p.lv<71?10:30}:q};let miss=0;
 const cl=k=>k=='tre'?want().n:CLUE[k];
 /* ===== 草叢線索 ===== */
 const CLUE={liz:'腳印',food:'果子',gem:'亮光'};let clue=null;
@@ -306,11 +310,39 @@ const tmHtml='<div class="tm" aria-hidden="true"><b style="left:24%;width:52%"><
 function tick(t){if(T&&!paused&&!B?.menu){const u=(t-T.t)/1000/T.sp%1;T.x=u<.5?u*2:2-u*2;const e=$('.tm i');if(e)e.style.left=T.x*100+'%'}requestAnimationFrame(tick)}requestAnimationFrame(tick);
 const grade=()=>{const d=Math.abs(T.x-.5);return d<.09?2:d<.26?1:0};
 /* ===== 畫面 ===== */
+/* 菜園：依等級排列，編號跟著存檔 */
+let garden=false,seed=0;
+const ateToday=()=>S.fd===new Date().toDateString(),
+sprout='<path fill="#81dc48" d="M32 52V32Q10 36 8 13Q30 11 32 32Q32 8 56 7Q56 31 32 32"/>',
+leaf='<path fill="#82db40" d="M32 18Q33 1 52 5Q47 20 32 18Z"/><path d="M32 20Q32 10 26 6" fill="none"/>',
+SEEDS=[
+ {n:'葡萄',lv:1,m:3,num:4,h:leaf+[[32,52],[24,40],[40,40],[16,26],[47,26],[32,26]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#a674f2"/><circle cx="${x-3}" cy="${y-3}" r="2" stroke="none" fill="#fff"/>`).join('')},
+ {n:'蘋果',lv:25,m:5,num:10,h:'<path fill="#ff5146" d="M32 18C-2 3 6 68 32 57C58 68 66 3 32 18Z"/>'+leaf+'<path stroke="white" stroke-width="5" d="M22 24q-5 2-5 8" fill="none"/>'},
+ {n:'百香果',lv:50,m:15,num:20,h:leaf+'<circle cx="23" cy="32" r="20" fill="#61265d"/><circle cx="42" cy="41" r="19" fill="#792c69"/><circle cx="42" cy="41" r="14" fill="#ffcf28" stroke="#fff2cc"/><path d="M36 36l1 1m8-4 1 1m3 8 1 1m-10 4 1 1m0-7 1 1m-9 1 1 1"/>'}
+];
+const seedNews=l=>SEEDS.filter(a=>l<a.lv&&a.lv<=far()).map(a=>`<br>拿到${a.n}種子了！去野外種種看`).join(''),
+crop=p=>p&&Number.isInteger(p.k)&&SEEDS[p.k]&&Number.isSafeInteger(p.e)&&p.e>0&&p.e<=8640000000000000&&[0,1].includes(p.w)?{k:p.k,e:p.e,w:p.w}:null,
+plots=()=>[0,1,2].map(i=>crop(S.farm?.[i])),span=a=>a.m*60000,
+remaining=(p,t)=>p?Math.max(0,Math.min(span(SEEDS[p.k]),p.e-t)):0,
+ripe=()=>plots().some(p=>p&&p.e<=Date.now()),farmTip=()=>ripe()?'可以收成了！':plots().some(Boolean)?'正在長大':'來種種看',
+clockLeft=l=>{const s=Math.ceil(l/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},
+phase=(p,l)=>!p?0:!l?3:l>span(SEEDS[p.k])/2?1:2;
+function plotPic(p,i,t){const l=remaining(p,t),d=phase(p,l),soil='<ellipse cx="32" cy="53" rx="30" ry="10" fill="#b97342"/><path stroke="#713b26" d="M12 53h4m30 3h5m-26 2h3"/>',
+ plant=['<path stroke="white" d="M27 52h10m-5-5v10"/>','<g transform="translate(14 23) scale(.56)">'+sprout+'</g>',sprout+'<g transform="translate(12 18) scale(.62)">'+sprout+'</g>',p?`<g transform="translate(6 0) scale(.81)"><g class="bob">${SEEDS[p.k].h}</g></g>`:''][d];
+ return btn('plot',art(soil+plant)+'<small>'+(!p?'種下':!l?'收成':(p.w?'':'💧')+'<span>'+clockLeft(l)+'</span>')+'</small>','',`data-i="${i}" data-d="${d}"`)}
+function field(){const t=Date.now();return `<div class="stage field">${bg('meadow')}<div class="spots">${plots().map((p,i)=>plotPic(p,i,t)).join('')}</div><p class="say">${msg||'點空土種下，再點一次澆水！'}</p></div><div class="panel seeds"><h2>選種子</h2><div class="tri">${SEEDS.map((a,i)=>btn('seed',art(a.h)+a.n+`<small>${a.m} 分鐘・${a.num} 份</small>`+(far()<a.lv?`<small>${a.lv} 級拿到</small>`:''),i==seed?'':'b',`data-i="${i}" aria-pressed="${i==seed}" ${far()<a.lv?'disabled':''}`)).join('')}</div>${btn('tab','回去探險','b','data-i="wild"')}</div>`}
+function farmTick(){if(paused||B||document.hidden||!$('#ov').hidden)return;
+ const nav=$('#n .t-wild');if(nav&&S.lead&&S.seen?.wild)nav.classList.toggle('new',ripe());
+ if(tab!='wild')return;
+ if(!garden){const el=$('.garden small');if(el&&el.textContent!=farmTip())el.textContent=farmTip();return}
+ const t=Date.now();plots().forEach((p,i)=>{if(!p)return;const el=$(`.field [data-i="${i}"]`),l=remaining(p,t);if(!el)return;
+ const tip=$('.field .say');if(tip?.dataset.wait==i){tip.textContent=l?'還要 '+clockLeft(l):'可以收成了！';if(!l)delete tip.dataset.wait}
+ if(el.dataset.d!=phase(p,l))el.outerHTML=plotPic(p,i,t);else if(l)el.querySelector('span').textContent=clockLeft(l)})}
 const V={
 home(){if(S.egg>0)return`<div class="stage">${bg('home')}<button class="hero egg ${S.ek?'ce':''}" style="--s:${[0,.5,.65,.8,1,1.2,1.5][S.egg]}s" data-a="egg" aria-label="點蛋孵化">${egg(S.egg)}<span class="tap" aria-hidden="true"><svg viewBox="0 0 48 56"><path d="M17 30V9a5 5 0 0 1 10 0v15l12 3a6 6 0 0 1 5 7l-2 12a8 8 0 0 1-8 7H22a8 8 0 0 1-6-3L5 37a4.5 4.5 0 0 1 6-6z" fill="#fff" stroke="#123a35" stroke-width="4" stroke-linejoin="round"/></svg></span></button><p class="say">${S.egg>5?'蛋快要裂開了！快點點它':S.egg>2?'裂開了！繼續點':'快出來了！'}</p></div><div class="panel"><h2>${ids().length?'又有新的蛋':'你的第一顆蛋'}</h2><p>${S.ek?'彩蛋會孵出很特別的蜥蜴！':'會孵出 1～9 號的其中一隻初級蜥蜴。'}</p>${bar(6-S.egg,6)}</div>`;
- const p=S.pets[S.lead],t=tier(p.lv),max=p.lv>=MAX,k=meal(p),q=want();return`<div class="stage">${bg('home')}<button class="hero pet" style="--z:${Math.round(58+42*Math.min(1,(p.lv-1)/14))}%" data-a="pat" aria-label="摸摸${N[S.lead-1]}">${wsp(S.lead)}</button><button class="mycode gifts outfit" data-a="dress">${ACC[0].svg}換裝</button><button class="mycode gifts" data-a="gifts">${GIFT}送禮物</button><button class="mycode" data-a="pals">我的夥伴碼<b>${me()}</b></button><p class="say">${msg||(max?'我已經是最強的樣子了！':q?`我想要${q.n}！找到就能升級`:S.food[t]?'肚子餓了，想吃'+FOOD[t]:FOOD[t]+where(t))}</p></div><div class="panel"><div class="kv"><h2>${nm(S.lead)} <span class="star">${star(p.lv)}</span></h2><h2>等級 ${p.lv}</h2></div>${bar(max?1:p.xp,max?1:need(p.lv),'x')}<div class="kv"><span>${max?'已經最高等級':q?`吃飽了！去${AREA[q.a].n}找`:`再吃 ${need(p.lv)-p.xp} 份就升級`}</span><span>攻擊 ${atk(S.lead,p.lv)}　體力 ${hp(S.lead,p.lv)}</span></div>
+ const p=S.pets[S.lead],t=tier(p.lv),max=p.lv>=MAX,k=meal(p),q=want();return`<div class="stage">${bg('home')}<button class="hero pet" style="--z:${Math.round(58+42*Math.min(1,(p.lv-1)/14))}%" data-a="pat" aria-label="摸摸${N[S.lead-1]}">${wsp(S.lead)}</button><button class="mycode gifts outfit" data-a="dress">${ACC[0].svg}換裝</button><button class="mycode gifts" data-a="gifts">${GIFT}送禮物</button><button class="mycode" data-a="pals">我的夥伴碼<b>${me()}</b></button><p class="say">${msg||(max?'我已經是最強的樣子了！':q?`我想要${q.n}！找到就能升級`:S.food[t]?'肚子餓了，想吃'+FOOD[t]:FOOD[t]+where(t))}</p></div><div class="panel"><div class="kv"><h2>${nm(S.lead)} <span class="star">${star(p.lv)}</span></h2><h2>等級 ${p.lv}</h2></div>${bar(max||q?1:p.xp,max||q?1:need(p.lv),'x')}<div class="kv"><span>${max?'已經最高等級':q?`吃飽了！去${AREA[q.a].n}找`:`再吃 ${need(p.lv)-p.xp} 份就升級`}</span><span>攻擊 ${atk(S.lead,p.lv)}　體力 ${hp(S.lead,p.lv)}</span></div>
  ${noSave?'<p class="warn"><b>這台裝置沒辦法存檔，關掉後進度會不見。</b></p>':''}<div class="tri">${q?btn('seek',`<span>${tre(q)}去找</span><small>${q.n}</small>`,'h1'):btn('feed',`<span>${GOODS[t]}餵${k>1?` ${k} 份`:'食'}</span><small>${FOOD[t]} ${S.food[t]}</small>`,'h1',S.food[t]&&!max?'':'disabled')}${btn('shop',`<span>${SHOPI}商店</span><small>${S.ore} 水晶</small>`,'h2')}${btn('swap',`<span>${SWAPI}換夥伴</span><small>有 ${cnt()} 隻</small>`,'h3')}</div></div>`},
-wild(){const q=want();if(clue?.includes('tre')&&q?.a!=area)clue=null;if(!clue)deal();return`<div class="stage s-${AREA[area].s}">${bg(AREA[area].s)}<div class="spots">${clue.map((k,i)=>`<button data-a="look" data-i="${i}" class="b-${k}" aria-label="查看有${cl(k)}的草叢">${bush(k)}<small>${cl(k)}</small></button>`).join('')}</div><p class="say">${msg||(q?q.a!=area?`${q.n}要到${AREA[q.a].n}找`:clue.includes('tre')?`看到${q.n}了！快點它`:`${q.n}還沒出現，先看看別的草叢`:S.lead?'有東西在動！點一點，看看誰躲在裡面':'先回家把蛋孵出來，再來探險')}</p></div><div class="panel"><div class="area">${AREA.map((a,i)=>`<button data-a="area" data-i="${i}" aria-pressed="${i==area}" class="${isOpen(i)?'':'shut'}"><span class="th">${bg(a.s)}</span>${a.n}${isOpen(i)?'':`<small>${a.lv} 級開放</small>`}</button>`).join('')}</div><h2>在${AREA[area].n}能遇到</h2><div class="list">${AREA[area].w.map(i=>`<div class="card ${own(i)?'':'no'}">${sp(i,own(i)?'':'un')}${own(i)?N[i-1]:'？？？'}</div>`).join('')}</div></div>`},
+wild(){if(garden)return field();const q=want();if(clue?.includes('tre')&&q?.a!=area)clue=null;if(!clue)deal();return`<div class="stage s-${AREA[area].s}">${bg(AREA[area].s)}<div class="spots">${clue.map((k,i)=>`<button data-a="look" data-i="${i}" class="b-${k}" aria-label="查看有${cl(k)}的草叢">${bush(k)}<small>${cl(k)}</small></button>`).join('')}</div><p class="say">${msg||(q?q.a!=area?`${q.n}要到${AREA[q.a].n}找`:clue.includes('tre')?`看到${q.n}了！快點它`:`${q.n}還沒出現，先看看別的草叢`:S.lead?'有東西在動！點一點，看看誰躲在裡面':'先回家把蛋孵出來，再來探險')}</p></div><div class="panel">${btn('garden',art(sprout)+'種植物<small>'+farmTip()+'</small>','garden')}<div class="area">${AREA.map((a,i)=>`<button data-a="area" data-i="${i}" aria-pressed="${i==area}" class="${isOpen(i)?'':'shut'}"><span class="th">${bg(a.s)}</span>${a.n}${isOpen(i)?'':`<small>${a.lv} 級開放</small>`}</button>`).join('')}</div><h2>在${AREA[area].n}能遇到</h2><div class="list">${AREA[area].w.map(i=>`<div class="card ${own(i)?'':'no'}">${sp(i,own(i)?'':'un')}${own(i)?N[i-1]:'？？？'}</div>`).join('')}</div></div>`},
 mine(){const m=MINE[mine],lock=mine==S.mine;return`<div class="stage">${bg('cave')}<button class="rock" data-a="dig" aria-label="敲石頭">${rock(hits)}</button><div class="helper">${S.lead?sp(S.lead):''}</div><p class="say">${msg||(!S.lead?'先回家把蛋孵出來，再來挖礦':lock?'敲敲看，裡面好像有聲音':'點石頭挖水晶')}</p></div><div class="panel"><h2>${m.n}</h2><p>${lock?'還沒打通。強大的守護蜥蜴可能躲在裡面。':`已經打通，每敲開一顆得到 ${2+mine} 個水晶。`}</p><div class="mines">${MINE.map((x,i)=>`<button data-a="mine" data-i="${i}" aria-pressed="${i==mine}" class="${i>S.mine?'lock':''}">${x.n}${i>S.mine?'<small>未開放</small>':''}</button>`).join('')}</div></div>`},
 event(){const d=today(),big=!d.won,f=foe(),id=big?d.id:f,lk=S.mine<1;return`<div class="stage">${bg('event')}<div class="hero ${big?'gold':''}">${sp(id)}</div><p class="say">${big?`今天的${ZONE[zi(id)]}蜥蜴出現了！`:'新的對手來了！'}</p></div><div class="panel"><h2>${N[id-1]}</h2><p>${big?`只有今天會來！打贏有 ${10+bonus()} 個水晶${own(id)?'':'，牠還會加入你的圖鑑'}。`:`打贏有 ${5+bonus()} 個水晶${own(id)?'':'，牠還會加入你的圖鑑'}。明天會有新的厲害蜥蜴！`}</p>${lk?btn('evt','先打贏碎石洞才能參加','lock'):big?btn('evd','挑戰牠！','r')+btn('evt','先跟'+N[f-1]+'練習','b'):btn('evt','組隊挑戰','r')}</div>`},
 dex(){const n=cnt(),k=TITLE.filter(x=>n>=x[0]).length-1,nx=TITLE[k+1];return`<div class="panel"><div class="kv"><h2>蜥蜴圖鑑</h2><h2>${n} / ${OPEN}</h2></div>${bar(n,OPEN)}<p><b>稱號：${TITLE[k][1]}</b>${nx?`<br>再收集 ${nx[0]-n} 隻，就能成為「${nx[1]}」`:''}</p>${ZONE.map((z,q)=>`<h2>${z}蜥蜴區</h2><div class="list lazy">${Array.from({length:ZS[q+1]-ZS[q]},(_,k)=>ZS[q]+k).map(i=>i>94&&!own(i)?`<div class="card no hid"><b>？</b>隱藏版<small>${i} 號</small></div>`:own(i)?card(i,`${i} 號・等級 ${S.pets[i].lv}<span class="star"> ${star(S.pets[i].lv)}</span>`,'','info'):`<div class="card no">${sp(i,'un')}？？？<small>${i} 號</small></div>`).join('')}</div>`).join('')}${btn('backup','備份我的紀錄')}${btn('reset','全部重新開始','b')}</div>`}};
@@ -325,7 +357,7 @@ event:pic(['<path d="m24 3 6.4 13 14.3 2-10.400 10 2.500 14.300L24 35.600 11.200
 dex:pic(['<path d="M8 8a4 4 0 0 1 4-4h27v34H12a4 4 0 0 0-4 4z" fill="#b58cf0"/><path d="M8 42a4 4 0 0 1 4-4h27v6H12a3 3 0 0 1-4-2z" fill="#fff"/><path d="M14 4v34" stroke-width="1.8"/>',face(27,20,6)])};
 function hud(){$('#ore').innerHTML=ico.gem+S.ore;$('#ore').setAttribute('aria-label','水晶'+S.ore);$('#snd').innerHTML=I('<path d="M3 9h4l6-5v16l-6-5H3z"/>'+(S.snd?'<path d="M16 8q4 4 0 8M18 5q7 7 0 14" fill="none" stroke="currentColor" stroke-width="2"/>':'<path d="M16 9l6 6m0-6l-6 6" stroke="currentColor" stroke-width="2"/>'));$('#snd').setAttribute('aria-label',S.snd?'關閉音效':'打開音效');
  if(S.lead&&!S.seen?.[tab]){S.seen={...S.seen,[tab]:1};save()}
- $('#n').innerHTML=[['home','家'],['wild','野外'],['mine','礦坑'],['event','活動'],['dex','圖鑑']].map(([k,t])=>`<button data-a="tab" data-i="${k}" aria-current="${k==tab}" class="t-${k}${S.lead&&!S.seen?.[k]?' new':''}">${NAV[k]}<span>${t}</span></button>`).join('');$('#n').hidden=!!B;
+ $('#n').innerHTML=[['home','家'],['wild','野外'],['mine','礦坑'],['event','活動'],['dex','圖鑑']].map(([k,t])=>`<button data-a="tab" data-i="${k}" aria-current="${k==tab}" class="t-${k}${S.lead&&(!S.seen?.[k]||k=='wild'&&ripe())?' new':''}">${NAV[k]}<span>${t}</span></button>`).join('');$('#n').hidden=!!B;
  const g=Q[S.q],e=$('#goal');e.hidden=!!B||!g;if(g){const v=Math.min(g[1](),g[2]),ok=v>=g[2];e.className=ok?'ok':'';e.innerHTML=`<span><small>${ok?'目標完成！':`目標 ${S.q+1}／${Q.length}`}</small>${g[0]}${!ok&&g[2]>1?`（${v}／${g[2]}）`:''}</span><b>${ok?`領 ${g[4]} 水晶`:'出發'}</b>`}}
 /* ===== 野外交朋友 ===== */
 let F=null;
@@ -463,8 +495,8 @@ const GIFT=art('<path d="M9 28h46v29H9z" fill="#ffd23c"/><path d="M5 18h54v12H5z
 const SHOPI=art('<path d="M10 28h44v28H10z" fill="#fff6dd"/><path d="M36 37h12v19H36z" fill="#a5683a"/><path d="M16 37h13v10H16z" fill="#aee6fb"/><path d="M10 8h44l6 18c0 4-3 6-7 6s-7-2-7-6c0 4-3 6-7 6s-7-2-7-6c0 4-3 6-7 6s-7-2-7-6c0 4-3 6-7 6s-7-2-7-6z" fill="#fff"/><path d="M19 8h9l-3 18c0 4-3 6-7 6s-7-2-7-6zM37 8h9l7 18c0 4-3 6-7 6s-7-2-7-6z" fill="#f0553f"/>'),SWAPI=art('<path d="M14 36c-2-18 8-26 18-26s20 8 18 26c-2 9-9 14-18 14s-16-5-18-14z" fill="#8fdc6a"/><path d="m24 11 4-7 4 6 4-6 4 7" fill="#ffb03c"/><circle cx="24" cy="25" r="6" fill="#fff"/><circle cx="40" cy="25" r="6" fill="#fff"/><g stroke="none" fill="#123a35"><circle cx="25" cy="26" r="3"/><circle cx="39" cy="26" r="3"/></g><path d="M25 38q7 6 14 0" fill="none"/><path d="M6 44c3 9 12 15 24 15M58 44c-3 9-10 14-18 15M3 50l3-7 7 3M61 50l-3-7-7 3" fill="none"/>');
 /* 復古記帳本商店（小總監的想法）：一格一張商品卡，右下角是現在有幾份 */
 function shop(just,styles=false){const cards=()=>ACC.map(({id,name,price,svg})=>{const poor=S.ore<price;return btn('buyStyle',`<b>${name}</b><span class="pic">${svg}</span><span class="tag">${has(id)?'已擁有':ico.gem+price+(poor?`<small>還差 ${price-S.ore}</small>`:'')}</span>`,'good',`data-i="${id}" ${poor||has(id)?'disabled':''}`)}).join('');
- const n=eggLeft().length,m=eggNew().length,good=(a,k,name,sub,own,price,ok)=>{const poor=S.ore<price;return`<button class="good${just===k?' got':''}" data-a="${a}" data-i="${k}" ${poor||!ok?'disabled':''}><b>${name}</b><small>${sub}</small><span class="pic">${GOODS[k]}<i>${own}</i>${just===k?`<em>+${k==6?1:k==7?5:3}</em>`:''}</span><span class="tag">${ok?ico.gem+price+(poor?`<small>還差 ${price-S.ore}</small>`:''):k>3?'都 100 級了':'都孵完了'}</span></button>`};
- box(`<h2 class="sign">${SHOPI}蜥蜴商店</h2><div class="row tabs">${btn('shop','道具','',`aria-pressed="${!styles}"`)}${btn('styles','裝扮','',`aria-pressed="${styles}"`)}</div><p class="purse">我的水晶 ${ico.gem}<b>${S.ore}</b></p>${styles&&just?btn('now',acc(just).name+'・現在穿上','',`data-i="${just}"`):''}<div class="goods">${styles?cards():`${FOOD.map((f,k)=>good('buy',k,f,`${['1～4 級','5～9 級','10 級以上'][k]}吃・3 份`,'有 '+S.food[k],PRICE[k],1)).join('')}${good('buyegg',3,'神祕的蛋','會孵出新蜥蜴',n?`剩 ${n} 種`:'0',8,n)}${good('buyegg2',3,'彩蛋','會孵出彩蛋蜥蜴',m?`剩 ${m} 種`:'0',20,m)}${[4,5].map(k=>good('power',k,POW[k].n,'選一隻，直接升級','+'+POW[k].up+' 級',POW[k].c,ids().some(i=>S.pets[i].lv<MAX))).join('')}${good('balm',6,'復原藥膏','對戰輸了，救回整隊','有 '+(S.heal||0),HEAL,1)}${good('candy',7,'絕招軟糖','對戰直接放絕招','剩 '+(S.ult||0)+' 次',CANDY,1)}`}</div>${btn('shut','離開商店','b')}`,'ledger');$('.ledger').addEventListener('scroll',()=>{if($('.ledger')?.scrollTop>12)slid=true;moreHint()});peekHalf()}
+ const n=eggLeft().length,m=eggNew().length,good=(a,k,name,sub,own,price,ok)=>{const poor=S.ore<price,later=a=='power'&&ok&&ateToday();return`<button class="good${just===k?' got':''}" data-a="${a}" data-i="${k}" ${poor||!ok||later?'disabled':''}><b>${name}</b><small>${sub}</small><span class="pic">${GOODS[k]}<i>${own}</i>${just===k?`<em>+${k==6?1:k==7?5:3}</em>`:''}</span><span class="tag">${later?'明天再來':ok?ico.gem+price+(poor?`<small>還差 ${price-S.ore}</small>`:''):k>3?'都 100 級了':'都孵完了'}</span></button>`};
+ box(`<h2 class="sign">${SHOPI}蜥蜴商店</h2><div class="row tabs">${btn('shop','道具','',`aria-pressed="${!styles}"`)}${btn('styles','裝扮','',`aria-pressed="${styles}"`)}</div><p class="purse">我的水晶 ${ico.gem}<b>${S.ore}</b></p>${styles&&just?btn('now',acc(just).name+'・現在穿上','',`data-i="${just}"`):''}<div class="goods">${styles?cards():`${FOOD.map((f,k)=>good('buy',k,f,`${['1～4 級','5～9 級','10 級以上'][k]}吃・3 份`,'有 '+S.food[k],PRICE[k],1)).join('')}${good('buyegg',3,'神祕的蛋','會孵出新蜥蜴',n?`剩 ${n} 種`:'0',8,n)}${good('buyegg2',3,'彩蛋','會孵出彩蛋蜥蜴',m?`剩 ${m} 種`:'0',20,m)}${[4,5].map(k=>good('power',k,POW[k].n,'一天只能吃一顆','+'+POW[k].up+' 級',POW[k].c,ids().some(i=>S.pets[i].lv<MAX))).join('')}${good('balm',6,'復原藥膏','對戰輸了，救回整隊','有 '+(S.heal||0),HEAL,1)}${good('candy',7,'絕招軟糖','對戰直接放絕招','剩 '+(S.ult||0)+' 次',CANDY,1)}`}</div>${btn('shut','離開商店','b')}`,'ledger');$('.ledger').addEventListener('scroll',()=>{if($('.ledger')?.scrollTop>12)slid=true;moreHint()});peekHalf()}
 /* 商品放不下時，最下面一排露出一半，還會自己晃出來一下，提醒可以往下滑；滑過就不再晃（小總監的想法） */
 let slid=false;const moreHint=()=>{const b=$('.ledger');if(b)b.classList.toggle('nudge',!slid&&b.scrollHeight>b.clientHeight+24)};
 function peekHalf(){const b=$('.ledger');if(!b)return;b.style.maxHeight='';if(b.scrollHeight>b.clientHeight+4){const t=b.getBoundingClientRect().top-b.scrollTop,f=$('.foot').offsetHeight,see=b.clientHeight-f;let cut=0;document.querySelectorAll('.goods>*').forEach(c=>{const q=c.getBoundingClientRect(),h=q.top-t+q.height*.5;if(h<=see+1)cut=Math.max(cut,h)});if(cut)b.style.maxHeight=Math.round(cut+f)+'px'}moreHint()}
@@ -489,6 +521,8 @@ function clean(x){
  for(const k of ['ore','heal','ult','dry','gn'])if(k in x)opt(()=>s[k]=num(x[k]));
  opt(()=>s.mine=num(x.mine,MINE.length));opt(()=>s.egg=num(x.egg,6));if('ek'in x)opt(()=>s.ek=num(x.ek,1));
  if('far'in x)opt(()=>s.far=num(x.far,100));if('q'in x)opt(()=>s.q=num(x.q,Q.length));
+ if(typeof x.fd=='string'&&/^\w{3} \w{3} \d{2} \d{4}$/.test(x.fd)&&new Date(x.fd).toDateString()===x.fd)s.fd=x.fd;
+ if(Array.isArray(x.farm))s.farm=s.farm.map((_,i)=>crop(x.farm[i]));
  if(typeof x.snd=='boolean')s.snd=x.snd;
  for(const k of ['week','rd'])if(k in x)opt(()=>s[k]=str(x[k]));if(x.me)opt(()=>s.me=pal(x.me));
  list('pals',v=>({c:pal(obj(v).c),n:str(v.n)}));
@@ -530,6 +564,15 @@ function compareSave(prev){
  box(`<h2>要換成這份紀錄嗎？</h2><p>現在：${cnt()} 隻、最高 ${top()} 級<br>備份：${p.length} 隻、最高 ${Math.max(0,...p.map(v=>v.lv))} 級</p><p>拿回後，現在的紀錄會被換掉。</p><p id="notice" role="alert"></p><div class="row">${btn('backup','取消','b')}${btn('restore','確定拿回')}</div>`)
 }
 const A={
+garden(){garden=true;seed=SEEDS.filter(a=>a.lv<=far()).length-1;msg='';draw()},
+seed(k){if(SEEDS[k]?.lv<=far()){seed=+k;msg='點空土，種'+SEEDS[k].n+'！';draw()}},
+plot(i){if(!S.lead)return egg1();const f=plots(),p=f[i],a=SEEDS[p?p.k:seed],now=Date.now(),left=remaining(p,now);
+ if(!p){f[i]={k:seed,e:now+span(a),w:0};msg='種下'+a.n+'了！點它澆水'}
+ else if(!left){const t=tier(S.pets[S.lead].lv);S.food[t]+=a.num;f[i]=null;msg=`收成${a.n}！得到 ${a.num} 份${FOOD[t]}`;beep([523,659,784],.1)}
+ else if(!p.w){p.w=1;p.e=now+Math.max(0,left-span(a)/3);msg=p.e==now?'澆好水，可以收成了！':'澆好水，長得更快了！'}
+ else{const tip=$('.field .say');tip.dataset.wait=i;tip.textContent='還要 '+clockLeft(left);return}
+ S.farm=f;save();draw()},
+
 pack,backFight,applyItem,
 dress(i){dress(+i||S.lead)},wear(k){if(!has(k))return;const w=S.wear?.[model];if(w?.[k]){delete w[k];k=Object.keys(w).pop()}else put(model,k);save();dress(model,k)},
 size(n){const w=S.wear?.[model],p=w?.[chosen];if(!p)return;if(+n)p[2]=clamp(p[2]+Number(n),8,90);else w[chosen]=place(model,chosen);save();dress(model,chosen)},
@@ -547,28 +590,28 @@ restore(){if(!pending)return;const raw=JSON.stringify(pending),prev=readKey(PREV
  S=pending;pending=G=clue=null;miss=area=0;mine=Math.min(S.mine,3);noSave=false;A.tab('home')},
 
 goal(){const g=Q[S.q];if(!g)return;if(g[1]()<g[2]){A.tab(g[3]);if(g[3]=='mine')hud();return}S.ore+=g[4];S.q++;save();beep([523,659,784,1047],.09);draw();const x=Q[S.q];box(`<h2>目標完成！</h2>${S.lead?sp(S.lead,'hop'):''}<p>得到 ${g[4]} 個水晶。${x?`<br><b>下一個目標：${x[0]}</b>`:'<br>所有目標都完成了，你是真正的蜥蜴大師！'}</p>${btn('shut','好！')}`)},
-tab(i){shut();P=F=T=null;if(i=='mine')mine=Math.min(S.mine,3);tab=i;msg='';hits=0;draw();$('#m').scrollTop=0},snd(){S.snd=!S.snd;save();hud();beep(600)},shut(){shut();F=T=P=null;draw()},
+tab(i){garden=false;shut();P=F=T=null;if(i=='mine')mine=Math.min(S.mine,3);tab=i;msg='';hits=0;draw();$('#m').scrollTop=0},snd(){S.snd=!S.snd;save();hud();beep(600)},shut(){shut();F=T=P=null;draw()},
 egg(){S.egg--;beep(300+(6-S.egg)*60);if(S.egg<=0){const i=pick(S.ek&&eggNew().length?eggNew():eggLeft().length?eggLeft():eggNew());join(i);S.lead=i;S.egg=S.ek=0;clue=null;save();draw();beep([523,659,784],.13);box(`<h2>${N[i-1]}誕生了！</h2>${sp(i,'hop')}<p>圖鑑 ${i} 號，${ZONE[zi(i)]}蜥蜴。餵牠吃東西，帶牠去冒險吧！</p><div class="row">${btn('name','取名字','b',`data-i="${i}"`)}${btn('shut','一起出發')}</div>`)}else{save();draw();$('.hero').classList.add('wob');for(let i=0;i<7;i++)fx('chip','',650,`--x:${(i-3)*34+R(20)-10}px;--y:${-50-R(70)}px;--r:${R(360)}deg`)}},
 pat(){msg=pick(['好舒服！','再摸一下嘛','最喜歡你了','今天要去哪裡冒險？','嘶嘶！']);draw();anim('.hero .sp','hop');beep([500,700],.07)},
 feed(){const p=S.pets[S.lead],t=tier(p.lv);if(!S.food[t]||p.lv>=MAX||want())return;const k=meal(p);S.food[t]-=k;p.xp+=k;msg='好好吃！';const full=p.xp>=need(p.lv);
  if(full&&p.lv<2)return A.grow();
  if(full){const c=TRE.map((x,i)=>i).filter(i=>isOpen(TRE[i].a));p.t=pick(c);miss=0;clue=null;msg=''}else if(!S.food[t])msg=FOOD[t]+where(t);save();draw();anim('.hero .sp','hop');beep(full?[500,650,800]:[400,500],.09)},
-grow(q){const p=S.pets[S.lead],t=tier(p.lv),op=AREA.map((a,i)=>isOpen(i));p.xp=0;p.lv++;const nw=AREA.find((a,i)=>!op[i]&&isOpen(i));delete p.t;save();msg='';const found=!!q;if(q?.ore){S.ore+=q.ore;save()}const big=p.lv%(p.lv<20?5:10)==0;draw();beep([523,659,784,1047],.12);
- box(`<h2>${found?`找到${q.n}了！`:`${nm(S.lead)}長大了！`}</h2>${found?`<div class="tre">${tre(q)}</div>`:''}${nw?'':sp(S.lead,'hop')}${big?`<div class="star" style="font-size:36px;line-height:1">${star(p.lv)}</div>`:''}<p><b>${nm(S.lead)}升到等級 ${p.lv}！</b>${q?.ore?`<br>打開${q.n}，裡面有 ${q.ore} 個水晶！`:''}${t!=tier(p.lv)?`<br>之後改吃「${FOOD[tier(p.lv)]}」。`:''}${nw?`<br><b>新領域「${nw.n}」開放了！</b>`:''}</p>${nw?`<div class="th big">${bg(nw.s)}</div>`:''}${found?`<div class="row">${btn('shut','繼續探險','b')}${btn('tab','回家','','data-i="home"')}</div>`:btn('shut','好厲害！')}`)},
+grow(q){const before=far(),p=S.pets[S.lead],t=tier(p.lv),op=AREA.map((a,i)=>isOpen(i));p.xp=0;p.lv++;const nw=AREA.find((a,i)=>!op[i]&&isOpen(i));delete p.t;save();msg='';const found=!!q;if(q?.ore){S.ore+=q.ore;save()}const big=p.lv%(p.lv<20?5:10)==0;draw();beep([523,659,784,1047],.12);
+ box(`<h2>${found?`找到${q.n}了！`:`${nm(S.lead)}長大了！`}</h2>${found?`<div class="tre">${tre(q)}</div>`:''}${nw?'':sp(S.lead,'hop')}${big?`<div class="star" style="font-size:36px;line-height:1">${star(p.lv)}</div>`:''}<p><b>${nm(S.lead)}升到等級 ${p.lv}！</b>${seedNews(before)}${q?.ore?`<br>打開${q.n}，裡面有 ${q.ore} 個水晶！`:''}${t!=tier(p.lv)?`<br>之後改吃「${FOOD[tier(p.lv)]}」。`:''}${nw?`<br><b>新領域「${nw.n}」開放了！</b>`:''}</p>${nw?`<div class="th big">${bg(nw.s)}</div>`:''}${found?`<div class="row">${btn('shut','繼續探險','b')}${btn('tab','回家','','data-i="home"')}</div>`:btn('shut','好厲害！')}`)},
 seek(){const q=want();if(!q)return;A.tab('wild');area=q.a;clue=null;draw()},
 shop(){shop()},buy(i){if(S.ore<PRICE[i])return;S.ore-=PRICE[i];S.food[i]+=3;save();beep([600,800],.07);hud();const y=$('.box').scrollTop;shop(+i);$('.box').scrollTop=y},
 balm(){if(S.ore<HEAL)return;S.ore-=HEAL;S.heal=(S.heal||0)+1;save();beep([600,800],.07);hud();const y=$('.box').scrollTop;shop(6);$('.box').scrollTop=y},
 candy(){if(S.ore<CANDY)return;S.ore-=CANDY;S.ult=(S.ult||0)+5;save();beep([600,800,1000],.07);hud();const y=$('.box').scrollTop;shop(7);$('.box').scrollTop=y},
 heal(){const b=B;if(!b||!(S.heal>0)||b.h>0)return;S.heal--;save();shut();b.lost=0;b.h=b.H;T={sp:1.9};timer();bars();document.querySelectorAll('.team .sp').forEach(e=>e.classList.add('healed'));setTimeout(()=>document.querySelectorAll('.healed').forEach(e=>e.classList.remove('healed')),1400);anim('.team .sp','hop');who('整隊復原！');beep([523,659,784,1047],.1);ready();log('體力補滿了！'+(b.up?`<br><span class="warn">${N[b.id-1]}在集氣，下一招很強，快防守！</span>`:'繼續加油！'))},
 lose(){if(!B||B.h>0)return;end(false)},
-power(k){const f=POW[k];if(!f||S.ore<f.c)return;pk=k;box(`<h2>${f.n}要給誰吃？</h2><div class="list">${ids().filter(i=>S.pets[i].lv<MAX).map(i=>card(i,`${S.pets[i].lv} → <b>${Math.min(MAX,S.pets[i].lv+f.up)} 級</b>`,'','eat')).join('')}</div>${btn('shop','先不要','b')}`)},
-eat(i){i=+i;const p=S.pets[i],f=POW[pk];if(S.ore<f.c||!p||p.lv>=MAX)return;const op=AREA.map((a,k)=>isOpen(k)),was=p.lv;S.ore-=f.c;p.lv=Math.min(MAX,p.lv+f.up);p.xp=0;delete p.t;clue=null;msg='';save();draw();beep([400,523,659,784,1047,1319],.1);const nw=AREA.filter((a,k)=>!op[k]&&isOpen(k));
- box(`<h2>${nm(i)}${pk==5?'黑化':'變強'}了！</h2>${sp(i,pk==5?'hop dark':'hop')}<div class="star" style="font-size:32px;line-height:1">${star(p.lv)}</div><p><b>等級 ${was} → ${p.lv}</b>${nw.length?`<br>新領域「${nw.map(a=>a.n).join('、')}」開放了！`:''}</p>${btn('shut','好厲害！')}`)},
+power(k){if(ateToday())return;const f=POW[k];if(!f||S.ore<f.c)return;pk=k;box(`<h2>${f.n}要給誰吃？</h2><div class="list">${ids().filter(i=>S.pets[i].lv<MAX).map(i=>card(i,`${S.pets[i].lv} → <b>${Math.min(MAX,S.pets[i].lv+f.up)} 級</b>`,'','eat')).join('')}</div>${btn('shop','先不要','b')}`)},
+eat(i){if(ateToday())return;i=+i;const p=S.pets[i],f=POW[pk];if(S.ore<f.c||!p||p.lv>=MAX)return;const op=AREA.map((a,k)=>isOpen(k)),before=far(),was=p.lv;S.fd=new Date().toDateString();S.ore-=f.c;p.lv=Math.min(MAX,p.lv+f.up);p.xp=0;delete p.t;clue=null;msg='';save();draw();beep([400,523,659,784,1047,1319],.1);const nw=AREA.filter((a,k)=>!op[k]&&isOpen(k));
+ box(`<h2>${nm(i)}${pk==5?'黑化':'變強'}了！</h2>${sp(i,pk==5?'hop dark':'hop')}<div class="star" style="font-size:32px;line-height:1">${star(p.lv)}</div><p><b>等級 ${was} → ${p.lv}</b>${seedNews(before)}${nw.length?`<br>新領域「${nw.map(a=>a.n).join('、')}」開放了！`:''}</p>${btn('shut','好厲害！')}`)},
 buyegg2(){if(S.ore<20||!eggNew().length)return;S.ore-=20;S.egg=6;S.ek=1;save();shut();tab='home';draw()},
 buyegg(){if(S.ore<8||!eggLeft().length)return;S.ore-=8;S.egg=6;S.ek=0;save();shut();tab='home';draw()},
 swap(){box(`<h2>選一隻一起生活</h2><div class="list">${ids().map(i=>card(i,'等級 '+S.pets[i].lv,i==S.lead?'on':'','lead')).join('')}</div>${btn('shut','關閉','b')}`)},
 lead(i){S.lead=+i;clue=null;miss=0;save();msg='';shut();tab='home';draw()},
-area(i){if(!isOpen(i)){if(!S.lead)return egg1();const a=AREA[i];return box(`<h2>${a.n}還沒開放</h2><div class="th big">${bg(a.s)}</div><p>把一隻蜥蜴養到 <b>${a.lv} 級</b>，就可以進去！${i<3?`<br>打贏${MINE[i-1].n}也可以進去。`:''}</p><p>現在最高 ${far()} 級</p>${btn('shut','我要加油')}`)}area=+i;clue=null;msg='';draw();$('#m').scrollTop=0},
+area(i){garden=false;if(!isOpen(i)){if(!S.lead)return egg1();const a=AREA[i];return box(`<h2>${a.n}還沒開放</h2><div class="th big">${bg(a.s)}</div><p>把一隻蜥蜴養到 <b>${a.lv} 級</b>，就可以進去！${i<3?`<br>打贏${MINE[i-1].n}也可以進去。`:''}</p><p>現在最高 ${far()} 級</p>${btn('shut','我要加油')}`)}area=+i;clue=null;msg='';draw();$('#m').scrollTop=0},
 look(k){if(!S.lead)return egg1();const a=AREA[area],c=clue?.[k]||'liz',w=want();clue=null;if(c=='tre'&&w)return A.grow(w);const h=HID[area];if(h&&!own(h)&&Math.random()<.1){beep([400,600,900,1200],.1);return meet(h)}if(c=='liz'){const n=a.w.filter(i=>!own(i));beep([700,500,700],.08);return meet(n.length&&Math.random()<.8?pick(n):pick(a.w))}
  if(c=='food'){const f=Math.random()<.5?tier(S.pets[S.lead].lv):pick(a.f),g=a.f.includes(f)?f:pick(a.f),m=3+R(3);S.food[g]+=m;msg=`找到 ${m} 份${FOOD[g]}！`}else{const m=2+R(3)+(area>2?2:0);S.ore+=m;msg=`草叢裡有 ${m} 個水晶！`}save();beep([500,650],.08);draw()},
 near(){if(!F||!T)return;const g=grade();F.n--;if(g)F.ok++;beep(g?[600,800]:200,.08);if(F.ok>1){const i=F.i,nw=!own(i);F=T=null;if(nw)join(i,Math.min(10,1+area*2));else S.ore+=2;save();return box(`<h2>${nw?N[i-1]+'成為夥伴！':N[i-1]+'記得你！'}</h2>${sp(i,'hop')}<p>${nw?`圖鑑 ${i} 號，${ZONE[zi(i)]}蜥蜴。`:'送你 2 個水晶當禮物。'}</p>${btn('shut','太好了')}`)}
@@ -664,12 +707,12 @@ function openRest(){let v=memory;try{v=JSON.parse(localStorage.getItem(RK))||v}c
  }
  if(!h){const [p,t,m]=surprise();h=`<h2>${t}</h2><div class="nest">${p}</div><p><b>${m}</b></p>`}
  save();hud();beep([523,659,784,1047],.13);restDone(h)}
-loadGame();restTick(true);setInterval(()=>restTick(),1000);
+loadGame();setInterval(farmTick,1000);restTick(true);setInterval(()=>restTick(),1000);
 document.addEventListener('visibilitychange',()=>{activeFrom=Date.now();restTick()});
 addEventListener('storage',e=>{if(e.key==RK&&!document.hidden){let end;try{end=JSON.parse(e.newValue)?.end}catch{}if(!!end!==!!memory?.end)restTick()}});
 
 /* 有新版就自動換上，不等手機的舊畫面過期；戰鬥或視窗打開時不打斷 */
-const VER='20261220c',fresher=async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^\w{9,12}$/.test(v)&&v!=VER&&!paused&&!B&&!P&&!F&&$('#ov').hidden&&!location.search.includes(v))location.replace('?v='+v)}catch{}};
+const VER='20261220d',fresher=async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^\w{9,12}$/.test(v)&&v!=VER&&!paused&&!B&&!P&&!F&&$('#ov').hidden&&!location.search.includes(v))location.replace('?v='+v)}catch{}};
 if(location.hostname.endsWith('github.io')){fresher();document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresher()})}
 if(hot?.ready)hot.ready(d=>{if(d?.food)S={...S,...d};draw()});else draw();
 }</script></body></html>
