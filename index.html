@@ -185,7 +185,7 @@ const avg3=()=>{const l=ids().map(i=>S.pets[i].lv).sort((a,b)=>b-a);return[0,1,2
 /* 數值公式 */
 /* 小總監設計的 20 隻：81～87 彩蛋孵出、88～94 打贏對戰跟來、95～100 隱藏版（躲在特定領域的草叢）；ZS＝圖鑑每一區從幾號開始 */
 const ZS=[1,11,21,31,41,51,61,71,81,88,95,101],zi=i=>ZS.findIndex((a,k)=>i>=a&&i<ZS[k+1]),HID={2:95,3:96,4:97,5:98,6:99,7:100},newIn=(a,b)=>Array.from({length:b-a+1},(_,k)=>a+k).filter(i=>!own(i)),wide=i=>[86,87,91,92,93,94,95,96,98,100].includes(i);
-const rar=i=>i<81?Math.floor((i-1)/10):[2,5,8][zi(i)-8],atk=(i,l)=>4+l*2+rar(i)*2,hp=(i,l)=>20+l*6+rar(i)*5,need=l=>l<5?2+Math.floor(l/2):l,tier=l=>l<5?0:l<10?1:2;
+const rar=i=>i<81?Math.floor((i-1)/10):[2,5,8][zi(i)-8],atk=(i,l)=>4+l*2+rar(i)*2,hp=(i,l)=>20+l*6+rar(i)*5,need=l=>2+Math.floor(l/2),tier=l=>l<5?0:l<10?1:2;
 /* ===== 存檔（只存在這台裝置） ===== */
 const K='lizard-game-v1',fresh=()=>({farm:[null,null,null],food:[5,0,0],ore:0,egg:6,pets:{},lead:0,mine:0,week:'',snd:true,q:0,me:'',pals:[],nick:{}});
 let S=fresh();
@@ -712,7 +712,7 @@ document.addEventListener('visibilitychange',()=>{activeFrom=Date.now();restTick
 addEventListener('storage',e=>{if(e.key==RK&&!document.hidden){let end;try{end=JSON.parse(e.newValue)?.end}catch{}if(!!end!==!!memory?.end)restTick()}});
 
 /* 有新版就自動換上，不等手機的舊畫面過期；戰鬥或視窗打開時不打斷 */
-const VER='20261220d',fresher=async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^\w{9,12}$/.test(v)&&v!=VER&&!paused&&!B&&!P&&!F&&$('#ov').hidden&&!location.search.includes(v))location.replace('?v='+v)}catch{}};
+const VER='20261220e',fresher=async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^\w{9,12}$/.test(v)&&v!=VER&&!paused&&!B&&!P&&!F&&$('#ov').hidden&&!location.search.includes(v))location.replace('?v='+v)}catch{}};
 if(location.hostname.endsWith('github.io')){fresher();document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresher()})}
 if(hot?.ready)hot.ready(d=>{if(d?.food)S={...S,...d};draw()});else draw();
 }</script></body></html>
