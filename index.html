@@ -148,7 +148,7 @@ input{width:100%;min-height:48px;font-size:22px;font-weight:700;text-align:cente
 @media(max-height:620px) and (max-width:699px){header{padding:4px 12px}.panel{padding:10px 14px 12px;gap:8px}.stage{flex-basis:150px}.stage:has(.spots){flex-basis:212px}.stage:has(.spots) .say{top:6px;padding:4px 14px}nav{padding:6px 8px 9px}nav button{min-height:54px;padding:3px 0;font-size:14px}nav button svg{width:29px;height:29px}#goal{min-height:46px;padding:4px 12px}h2{font-size:21px}.box{gap:10px;padding-top:14px}.tm{height:36px}}
 @media(prefers-reduced-motion:reduce){.hero .sp,.hop,.hit,.wob,.go,.ouch,.dash,.dash2,.quake,.tip,nav button.new,.leafy,.peek,.blink,.bob,.twk,.egg>svg,.tap,.tap::before,.nudge .goods,.nudge .purse{animation:none!important}.chip{display:none}.flash{display:none}.tip{background:#ffe07a}}
 #rest:not([hidden]){display:grid;position:fixed;inset:0;z-index:1000;place-items:center;padding:16px;background:var(--deep);grid-template-rows:minmax(0,1fr)}
-#rest .box{padding-bottom:24px}#remaining{font-size:clamp(48px,14vw,68px);font-variant-numeric:tabular-nums;color:var(--leaf);line-height:1.2}
+#rest .box{padding-bottom:24px}#remaining{--size:68px;font-size:28px;justify-self:center}
 #remind{position:fixed;top:10%;left:50%;transform:translateX(-50%);width:max-content;max-width:95%;background:var(--paper);padding:10px 16px;border-radius:20px;box-shadow:0 4px 16px #123a3566;font-weight:900;pointer-events:none;z-index:999}
 textarea{width:100%;height:clamp(84px,16vh,160px);resize:none;border:3px solid var(--leaf);border-radius:14px;padding:10px;font:16px/1.4 monospace;color:inherit;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
 #crack{background:none;box-shadow:none;border:0;display:block;margin:auto;height:190px;width:170px}#crack svg,.nest svg{height:100%!important;max-width:100%}#crack svg,.nest[style] svg{filter:hue-rotate(var(--h)) saturate(1.5)}.nest .sp{height:150px;width:150px}.nest{height:150px;margin:8px auto;display:grid;place-items:center}.nest.in{position:relative}.nest.in:after{content:'';position:absolute;left:50%;bottom:-10px;width:190px;height:62px;transform:translateX(-50%);border:4px solid #123a35;border-radius:24px 24px 95px 95px;background:repeating-linear-gradient(12deg,#d9a45c 0 7px,#b98246 7px 12px)}.nest.in{margin-bottom:22px}#notice:empty{display:none}
@@ -164,11 +164,38 @@ textarea{width:100%;height:clamp(84px,16vh,160px);resize:none;border:3px solid v
 .stage.field:has(.spots){flex-basis:clamp(206px,33vh,290px)}.field .spots button{min-width:0;flex:1;max-width:clamp(114px,21vh,190px)}
 .field .say{font-size:15px;padding:6px 10px;top:7px}.field small{font-variant-numeric:tabular-nums;padding:2px 8px}
 .panel.seeds{padding:10px 14px 14px;gap:9px}.seeds svg{display:block;width:48px;margin:auto}.seeds button[aria-pressed=true]{outline:3px solid #236843}.seeds button:disabled svg{opacity:.5}
+.ring{display:inline-grid;vertical-align:middle;place-items:center;width:var(--size,46px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--ink) var(--fill),#8296aa 0);padding:6px;box-shadow:0 0 0 2px white}
+.ring>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#fff9df;overflow:hidden}
+.ring svg{width:100%;max-height:100%}.field .ring{--size:min(90%,108px)}.tag .ring{--size:34px;padding:4px;font-size:12px}
+.inc{position:absolute;right:10px;bottom:65px;display:grid;gap:9px}.inc button{background:none;box-shadow:none;padding:0;min-height:46px}.inc button:last-child[data-i="1"] svg{filter:hue-rotate(235deg) saturate(3)}
+.stage:has(.inc button){min-height:252px}.stage:has(.inc button) .pet{max-width:60%}
+.dots{display:flex;justify-content:center;align-items:center;gap:3px;font-size:17px}.dots i{font-style:normal;opacity:.3;filter:grayscale(1)}.dots i.on{opacity:1;filter:none}
+@media(prefers-reduced-motion:no-preference){.ring.full,.b-tre svg{animation:sway 1.5s infinite}}
+.stage:has(.inc button) .pet .sp{max-width:100%}
+.ring>span{min-height:0}.ring{grid-template:100% / 100%}.ring>span svg{height:100%}
+.tag .ring>span{display:flex;justify-content:center;font-size:10px}
+.quest{padding:16px 10px 0;gap:12px}.quest .foot{margin:0}.quest h2{font-size:22px}#hint{font-weight:bold;line-height:1.65}#hint svg{width:62px;vertical-align:middle;margin-left:12px}
+.hunt{display:grid;grid-template-columns:repeat(var(--cols),1fr);background:radial-gradient(#a4da68 1px,transparent 2px) 0 0/13px 15px,#cdec98;border-radius:18px;padding:24px 6px}
+.hunt button{position:relative;display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;background:none;box-shadow:none;touch-action:manipulation}
+.hunt svg,.hunt span{display:block;width:100%;pointer-events:none}.hunt:not(.mode1) button:disabled{opacity:.35}
+.mode0 button{height:clamp(54px,10vh,72px)}.mode0 span{max-width:64px}.mode0 i{position:absolute;bottom:6%;right:2%;font-size:14px;pointer-events:none}
+.mode1{padding-block:86px}.mode1 i{position:absolute;bottom:70%;width:70%;max-width:55px}.mode1 .leafy{animation:none}.mode2 button{min-height:98px;align-items:end}.mode2 span{max-width:100%}
+#rest.night{overflow:hidden;color:#fff8dc;text-align:center;background:radial-gradient(ellipse at 50% 95%,#475496,transparent 65%),linear-gradient(#091437,#202e64)}
+.sky{width:min(96%,700px);position:relative}.sky h2{color:inherit;font-size:clamp(22px,4vw,36px)}.sky p{font-size:clamp(15px,2.6vw,22px);color:#d6e2ff}
+.stars{position:absolute;inset:0;pointer-events:none}.stars i{position:absolute;font-style:normal;color:#ffedb3;text-shadow:0 0 10px #ffe585}
+.moon{margin:0 auto 5vh;width:min(18vw,12vh,116px);aspect-ratio:1;border-radius:50%;box-shadow:inset -1.5em -.65em #ffeab1;filter:drop-shadow(0 0 18px #ffdc8480);rotate:22deg}
+.bed{position:relative;margin:5vh auto 4vh;width:min(100%,85vh);aspect-ratio:2.1;isolation:isolate}
+.bed:before,.bed:after{content:"";position:absolute;inset:28% 1% 0;border-radius:48% 48% 15% 15%;background:#d4cbea;box-shadow:0 12px 0 #111c46}
+.bed:after{inset:54% 0 0;border-radius:32% 32% 15% 15%;border-top:12px solid #a6ccff;background:linear-gradient(45deg,#ffffff15 25%,transparent 25% 75%,#ffffff15 75%) 0 0/38px 38px,#5477be;box-shadow:inset 0 -10px #304987,0 14px 26px #07153570}
+.sleeper{position:absolute;bottom:22%;width:22%;translate:-50%;rotate:-10deg;filter:brightness(.79)}.sleeper.main{width:32%;bottom:18%;rotate:9deg}.sleeper svg{width:70%}
+.bed b{position:absolute;top:0;left:64%;font-size:clamp(18px,4vw,32px);rotate:-16deg}
+@media(prefers-reduced-motion:no-preference){.sleeper{animation:breathe 4s ease-in-out infinite;transform-origin:bottom}.bed b{animation:floatZ 4s infinite}}
+@keyframes breathe{50%{transform:translateY(-3%) scaleY(1.05)}}@keyframes floatZ{to{translate:18px -35px;opacity:0}}
 </style></head><body>
 <div id="app"><header><h1>蜥蜴培育遊戲</h1><span class="pill" id="ore"></span><button id="snd" data-a="snd"></button></header>
 <button id="goal" data-a="goal"></button><main id="m"></main><nav id="n" aria-label="主選單"></nav></div>
 <div id="ov" hidden role="dialog" aria-modal="true"></div>
-<div id="remind" role="status" hidden>再玩 2 分鐘，就可以放休息蛋囉！</div>
+<div id="remind" role="status" hidden>快要放休息蛋囉！</div>
 <div id="rest" hidden tabindex="-1" role="dialog" aria-modal="true" aria-label="休息時間"></div>
 <script>{
 /* ===== 角色資料：編號就是順序，名稱可直接改 ===== */
@@ -187,7 +214,7 @@ const avg3=()=>{const l=ids().map(i=>S.pets[i].lv).sort((a,b)=>b-a);return[0,1,2
 const ZS=[1,11,21,31,41,51,61,71,81,88,95,101],zi=i=>ZS.findIndex((a,k)=>i>=a&&i<ZS[k+1]),HID={2:95,3:96,4:97,5:98,6:99,7:100},newIn=(a,b)=>Array.from({length:b-a+1},(_,k)=>a+k).filter(i=>!own(i)),wide=i=>[86,87,91,92,93,94,95,96,98,100].includes(i);
 const rar=i=>i<81?Math.floor((i-1)/10):[2,5,8][zi(i)-8],atk=(i,l)=>4+l*2+rar(i)*2,hp=(i,l)=>20+l*6+rar(i)*5,need=l=>2+Math.floor(l/2),tier=l=>l<5?0:l<10?1:2;
 /* ===== 存檔（只存在這台裝置） ===== */
-const K='lizard-game-v1',fresh=()=>({farm:[null,null,null],food:[5,0,0],ore:0,egg:6,pets:{},lead:0,mine:0,week:'',snd:true,q:0,me:'',pals:[],nick:{}});
+const K='lizard-game-v1',fresh=()=>({nest:[null,null],farm:[null,null,null],food:[5,0,0],ore:0,egg:6,pets:{},lead:0,mine:0,week:'',snd:true,q:0,me:'',pals:[],nick:{}});
 let S=fresh();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 let noSave=false,lastRaw=null;const far=()=>S.far=Math.max(S.far||1,top()),isOpen=i=>far()>=AREA[i].lv||i<3&&S.mine>=i;
@@ -223,7 +250,7 @@ function bg(k){if(SCN[k]){const[a,b,f]=SCN[k];return`<svg class="bg" viewBox="0 
  else for(const[x,s]of[[50,1.2],[740,1.5],[640,.8]])d+=`<g transform="translate(${x} 410) scale(${s})"><path d="M-12 0l6-120h12l6 120z" fill="#7a4d2b"/><path d="M0 0" /><circle cy="-150" r="62" fill="${c[4]}"/><circle cx="-38" cy="-120" r="42" fill="${c[4]}"/><circle cx="40" cy="-122" r="44" fill="${c[4]}"/><circle cx="-14" cy="-168" r="38" fill="${c[3]}"/></g>`;
  return`<svg class="bg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="g${k}" x2="0" y2="1"><stop stop-color="${c[0]}"/><stop offset=".8" stop-color="${c[1]}"/></linearGradient></defs><path fill="url(#g${k})" d="M0 0h800v500H0z"/>${cave?'':`<circle cx="610" cy="100" r="46" fill="${k=='event'?'#ffd9a0':'#fff6c4'}"/>`}<path fill="${c[2]}" d="M0 300q120-130 250-40t260-30 290 40v230H0z"/><path fill="${c[3]}" d="M0 360q170-110 330-20t470-40v200H0z"/>${d}<path fill="${c[5]}" d="M0 410q400-60 800 0v90H0z"/><path fill="#0002" d="M0 455q400-40 800 0v45H0z"/></svg>`}
 const egg=n=>`<svg viewBox="0 0 200 220" style="height:100%"><path d="M100 8c48 0 80 78 80 126a80 78 0 0 1-160 0C20 86 52 8 100 8z" fill="#f7f0cf" stroke="#123a35" stroke-width="7"/><path d="M152 60c20 40 30 80 10 112-22 34-70 42-104 26 80 4 112-60 94-138z" fill="#d9cd98"/><g fill="#37a75a"><ellipse cx="72" cy="78" rx="17" ry="21"/><circle cx="126" cy="112" r="20"/><circle cx="62" cy="150" r="15"/><circle cx="112" cy="176" r="11"/></g><g fill="none" stroke="#123a35" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path class="crk" d="M100 12l-12 24 22 14-16 22 14 14"/>${n<6?'<path d="M22 118l24 12 16-18 22 20"/>':''}${n<5?'<path d="M178 122l-24 10-14-18-18 16M110 50l22 8 8 18"/>':''}${n<4?'<path d="M84 132l10 22 20-8 6 24M94 72 70 64 58 46"/>':''}${n<2?'<path d="M120 170l-14 18 16 16M46 130l-6 26 18 14M154 132l10 22-14 16"/>':''}</g>${n<4?`<g class="eye" transform="translate(100 104) scale(${n<2?1.35:n<3?1.15:.95})"><path d="m-40 2 10-20 12 6 10-16 14 12 12-10 8 16 14 4-8 16 6 12-18 2-8 12-14-10-14 8-6-14-16-2z" fill="#123a35" stroke="#123a35" stroke-width="4" stroke-linejoin="round"/><g class="blink"><circle cx="-14" cy="0" r="11" fill="#fff"/><circle cx="14" cy="0" r="11" fill="#fff"/><circle cx="-12" cy="1" r="5.5" fill="#123a35"/><circle cx="12" cy="1" r="5.5" fill="#123a35"/></g></g>`:''}</svg>`;
-const bush=k=>`<svg viewBox="0 0 200 130"><ellipse cx="100" cy="120" rx="92" ry="9" fill="#0b3a2c44"/>${k=='liz'?'<g class="peek"><path d="M62 70c-4-34 14-52 38-52s42 18 38 52z" fill="#8fdc6a" stroke="#123a35" stroke-width="5"/><path d="m82 22 7-13 8 10 8-11 6 13" fill="#ffb03c" stroke="#123a35" stroke-width="4" stroke-linejoin="round"/><g class="blink"><circle cx="83" cy="40" r="11" fill="#fff" stroke="#123a35" stroke-width="4"/><circle cx="117" cy="40" r="11" fill="#fff" stroke="#123a35" stroke-width="4"/><circle cx="85" cy="41" r="5.5" fill="#123a35"/><circle cx="115" cy="41" r="5.5" fill="#123a35"/></g></g>':k=='tre'?`<g class="bob"><svg x="58" y="-26" width="84" height="84" viewBox="0 0 64 64">${trs(want())}</svg></g>`:''}<g class="leafy"><g fill="#1f7a45" stroke="#123a35" stroke-width="5"><path d="M12 118c-16-40 22-58 36-46 6-44 70-58 92-18 34-16 62 24 46 64z"/></g><path d="M50 78c10-34 56-44 78-18-30-8-52 0-78 18zM140 74c20-6 34 8 34 24-8-14-18-20-34-24z" fill="#56b860"/>${k=='food'?[[52,96],[78,84],[104,100],[132,86],[154,104],[92,62]].map(([x,y])=>`<circle class="bob" cx="${x}" cy="${y}" r="9" fill="#e8502f" stroke="#123a35" stroke-width="3"/>`).join(''):k=='gem'?[[62,88,1],[112,66,1.5],[148,96,1]].map(([x,y,z])=>`<g transform="translate(${x} ${y}) scale(${z*1.25})"><path class="twk" d="M0-16l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="#d9fbff" stroke="#1683a8" stroke-width="2"/></g>`).join(''):k=='tre'?'':[[60,92,-20],[100,78,10],[140,94,25]].map(([x,y,a])=>`<g transform="translate(${x} ${y}) rotate(${a})" fill="#f7e7b0"><ellipse cy="6" rx="8" ry="9"/><circle cx="-10" cy="-6" r="4"/><circle cx="-3" cy="-11" r="4"/><circle cx="5" cy="-11" r="4"/><circle cx="11" cy="-5" r="4"/></g>`).join('')}</g></svg>`;
+const bush=k=>`<svg viewBox="0 0 200 130"><ellipse cx="100" cy="120" rx="92" ry="9" fill="#0b3a2c44"/>${k=='liz'?'<g class="peek"><path d="M62 70c-4-34 14-52 38-52s42 18 38 52z" fill="#8fdc6a" stroke="#123a35" stroke-width="5"/><path d="m82 22 7-13 8 10 8-11 6 13" fill="#ffb03c" stroke="#123a35" stroke-width="4" stroke-linejoin="round"/><g class="blink"><circle cx="83" cy="40" r="11" fill="#fff" stroke="#123a35" stroke-width="4"/><circle cx="117" cy="40" r="11" fill="#fff" stroke="#123a35" stroke-width="4"/><circle cx="85" cy="41" r="5.5" fill="#123a35"/><circle cx="115" cy="41" r="5.5" fill="#123a35"/></g></g>':k=='tre'?`<g class="bob"><text x="100" y="41" text-anchor="middle" fill="#fff176" stroke="#123a35" stroke-width="4" paint-order="stroke" font-size="58" font-weight="900">?</text></g>`:''}<g class="leafy"><g fill="#1f7a45" stroke="#123a35" stroke-width="5"><path d="M12 118c-16-40 22-58 36-46 6-44 70-58 92-18 34-16 62 24 46 64z"/></g><path d="M50 78c10-34 56-44 78-18-30-8-52 0-78 18zM140 74c20-6 34 8 34 24-8-14-18-20-34-24z" fill="#56b860"/>${k=='food'?[[52,96],[78,84],[104,100],[132,86],[154,104],[92,62]].map(([x,y])=>`<circle class="bob" cx="${x}" cy="${y}" r="9" fill="#e8502f" stroke="#123a35" stroke-width="3"/>`).join(''):k=='gem'?[[62,88,1],[112,66,1.5],[148,96,1]].map(([x,y,z])=>`<g transform="translate(${x} ${y}) scale(${z*1.25})"><path class="twk" d="M0-16l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="#d9fbff" stroke="#1683a8" stroke-width="2"/></g>`).join(''):k=='tre'||k=='plain'?'':[[60,92,-20],[100,78,10],[140,94,25]].map(([x,y,a])=>`<g transform="translate(${x} ${y}) rotate(${a})" fill="#f7e7b0"><ellipse cy="6" rx="8" ry="9"/><circle cx="-10" cy="-6" r="4"/><circle cx="-3" cy="-11" r="4"/><circle cx="5" cy="-11" r="4"/><circle cx="11" cy="-5" r="4"/></g>`).join('')}</g></svg>`;
 const rock=h=>`<svg viewBox="0 0 300 220"><ellipse cx="150" cy="206" rx="140" ry="12" fill="#0005"/><path d="M16 204l22-96 70-82 88 4 70 76 20 98z" fill="#a08f86" stroke="#1b1526" stroke-width="7" stroke-linejoin="round"/><path d="M196 30l70 76 20 98h-76l-24-90z" fill="#75666a"/><path d="M108 26l88 4-10 84-80-20z" fill="#c5b5a6"/><path d="M60 150l16-24 20 14-8 28zM206 160l14-30 24 16-8 28z" fill="#6be0ff"/><g fill="none" stroke="#1b1526" stroke-width="6">${h>0?'<path d="M140 60l-16 40 24 22"/>':''}${h>1?'<path d="M148 122l-20 36 12 40M148 122l44 20"/>':''}${h>2?'<path d="M60 110l40 30-12 40M220 80l-28 62 20 40"/>':''}</g></svg>`;
 /* ===== 目標：文字可直接改。[說明, 現在進度, 需要, 去哪一頁, 獎勵水晶] ===== */
 const top=()=>Math.max(0,...ids().map(i=>S.pets[i].lv)),cnt=()=>ids().length;
@@ -269,18 +296,18 @@ const IT={5:['金幣','coin'],10:['鑽石','gem'],15:['高級飼料','bowl','#e8
 const trs=q=>`<g stroke="#123a35" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${q.d}</g>`,tre=q=>`<svg viewBox="0 0 64 64" aria-hidden="true">${trs(q)}</svg>`;
 /* 現在的夥伴想要的東西（沒有就是 null）；寶箱找到後還會有水晶 */
 const want=()=>{const p=S.pets[S.lead];if(!p||p.lv>=MAX||(p.t==null&&p.xp<need(p.lv)))return null;const q=TRE[p.t||0],i=IT[p.lv+1];return i?{n:i[0],a:q.a,d:D[i[1]](i[2],i[3]),ore:i[1]!='box'?0:p.lv<71?10:30}:q};let miss=0;
-const cl=k=>k=='tre'?want().n:CLUE[k];
+const cl=k=>k=='tre'?'藏了東西':CLUE[k];
 /* ===== 草叢線索 ===== */
 const CLUE={liz:'腳印',food:'果子',gem:'亮光'};let clue=null;
 const meal=p=>p.lv<5?1:Math.max(1,Math.min(S.food[tier(p.lv)],need(p.lv)-p.xp));
 const where=t=>['沒了，去草原找果子','沒了，去沙漠找，或到商店買','沒了，去森林找，或到商店買'][t];
-function deal(){const f=()=>{const x=Math.random();return x<.4?'liz':x<.82?'food':'gem'};clue=[f(),f(),f()];if(!clue.includes('liz')&&(cnt()<2||Math.random()<.6))clue[R(3)]='liz';if(!clue.includes('food')&&!S.food[tier(S.pets[S.lead]?.lv||1)]){const k=clue.findIndex((c,i)=>c!='liz'||clue.indexOf('liz')!=i);clue[k]='food'}
+function deal(){const f=()=>{const x=Math.random();return x<.4?'liz':x<.82||daily().g>=10?'food':'gem'};clue=[f(),f(),f()];if(!clue.includes('liz')&&(cnt()<2||Math.random()<.6))clue[R(3)]='liz';if(!clue.includes('food')&&!S.food[tier(S.pets[S.lead]?.lv||1)]){const k=clue.findIndex((c,i)=>c!='liz'||clue.indexOf('liz')!=i);clue[k]='food'}
  const w=want();if(w?.a==area){if(miss>1||Math.random()<.45){const c=[0,1,2].filter(i=>clue[i]!='liz');clue[c.length?pick(c):R(3)]='tre'}else miss++}}
 /* ===== 共用 ===== */
 const bar=(a,b,c='')=>`<div class="bar ${c}"><i style="width:${Math.max(0,Math.min(100,a/b*100))}%"></i></div>`;
 const btn=(a,t,c='',d='')=>`<button data-a="${a}" class="${c}" ${d}>${t}</button>`;
 const card=(i,x='',c='',a='')=>`<button class="card ${c}" data-a="${a}" data-i="${i}">${sp(i)}${nm(i)}<small>${x}</small></button>`;
-const box=(h,c='')=>{$('#ov').innerHTML=`<div class="box ${c}">${h}</div>`;{const b=$('.box'),f=document.createElement('div');f.className='foot';f.append(b.lastElementChild);b.append(f)}$('#ov').hidden=false;$('.foot button')?.focus({preventScroll:true})},shut=()=>{$('#ov').hidden=true;$('#ov').innerHTML=''};
+const box=(h,c='')=>{$('#ov').innerHTML=`<div class="box ${c}">${h}</div>`;{const b=$('.box'),f=document.createElement('div');f.className='foot';f.append(b.lastElementChild);b.append(f)}$('#ov').hidden=false;$('.foot button')?.focus({preventScroll:true})},shut=()=>{hunt=null;$('#ov').hidden=true;$('#ov').innerHTML=''};
 function join(i,lv=1){if(!own(i))S.pets[i]={lv,xp:0};if(!S.lead)S.lead=i;save()}
 /* 今天的厲害蜥蜴（小總監的想法）：每天出一隻 32～80 號，先出還沒有的；打贏才休息，隔天再換一隻 */
 function today(){const d=new Date(),k='d'+d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
@@ -316,35 +343,57 @@ const ateToday=()=>S.fd===new Date().toDateString(),
 sprout='<path fill="#81dc48" d="M32 52V32Q10 36 8 13Q30 11 32 32Q32 8 56 7Q56 31 32 32"/>',
 leaf='<path fill="#82db40" d="M32 18Q33 1 52 5Q47 20 32 18Z"/><path d="M32 20Q32 10 26 6" fill="none"/>',
 SEEDS=[
- {n:'葡萄',lv:1,m:3,num:4,h:leaf+[[32,52],[24,40],[40,40],[16,26],[47,26],[32,26]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#a674f2"/><circle cx="${x-3}" cy="${y-3}" r="2" stroke="none" fill="#fff"/>`).join('')},
- {n:'蘋果',lv:25,m:5,num:10,h:'<path fill="#ff5146" d="M32 18C-2 3 6 68 32 57C58 68 66 3 32 18Z"/>'+leaf+'<path stroke="white" stroke-width="5" d="M22 24q-5 2-5 8" fill="none"/>'},
- {n:'百香果',lv:50,m:15,num:20,h:leaf+'<circle cx="23" cy="32" r="20" fill="#61265d"/><circle cx="42" cy="41" r="19" fill="#792c69"/><circle cx="42" cy="41" r="14" fill="#ffcf28" stroke="#fff2cc"/><path d="M36 36l1 1m8-4 1 1m3 8 1 1m-10 4 1 1m0-7 1 1m-9 1 1 1"/>'}
+ {n:'葡萄',lv:1,m:15,num:10,h:leaf+[[32,52],[24,40],[40,40],[16,26],[47,26],[32,26]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#a674f2"/><circle cx="${x-3}" cy="${y-3}" r="2" stroke="none" fill="#fff"/>`).join('')},
+ {n:'蘋果',lv:25,m:120,num:25,h:'<path fill="#ff5146" d="M32 18C-2 3 6 68 32 57C58 68 66 3 32 18Z"/>'+leaf+'<path stroke="white" stroke-width="5" d="M22 24q-5 2-5 8" fill="none"/>'},
+ {n:'百香果',lv:50,m:600,num:60,h:leaf+'<circle cx="23" cy="32" r="20" fill="#61265d"/><circle cx="42" cy="41" r="19" fill="#792c69"/><circle cx="42" cy="41" r="14" fill="#ffcf28" stroke="#fff2cc"/><path d="M36 36l1 1m8-4 1 1m3 8 1 1m-10 4 1 1m0-7 1 1m-9 1 1 1"/>'}
 ];
 const seedNews=l=>SEEDS.filter(a=>l<a.lv&&a.lv<=far()).map(a=>`<br>拿到${a.n}種子了！去野外種種看`).join(''),
 crop=p=>p&&Number.isInteger(p.k)&&SEEDS[p.k]&&Number.isSafeInteger(p.e)&&p.e>0&&p.e<=8640000000000000&&[0,1].includes(p.w)?{k:p.k,e:p.e,w:p.w}:null,
 plots=()=>[0,1,2].map(i=>crop(S.farm?.[i])),span=a=>a.m*60000,
 remaining=(p,t)=>p?Math.max(0,Math.min(span(SEEDS[p.k]),p.e-t)):0,
 ripe=()=>plots().some(p=>p&&p.e<=Date.now()),farmTip=()=>ripe()?'可以收成了！':plots().some(Boolean)?'正在長大':'來種種看',
-clockLeft=l=>{const s=Math.ceil(l/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},
 phase=(p,l)=>!p?0:!l?3:l>span(SEEDS[p.k])/2?1:2;
+const hatchTime=[120*60000,600*60000],progress=(e,len)=>clamp(1-(e-Date.now())/len,0,1),
+ringStyle=p=>'--fill:'+p*100+'%;--ink:'+(p<.35?'#168ff2':p<.75?'#ffbf00':'#18b758'),
+ringLabel=p=>p>=1?'準備好了！':p<.35?'剛開始長大':p<.65?'長大一半了':'快好了！',
+ring=(p,h,data='')=>`<span role="img" class="ring${p>=1?' full':''}" style="${ringStyle(p)}" aria-label="${ringLabel(p)}" ${data}><span>${h}</span></span>`,
+timed=(e,len,h)=>ring(progress(e,len),h,`data-end="${e}" data-len="${len}"`),
+dayRing=()=>{const d=new Date(),a=d.setHours(0,0,0,0),e=d.setHours(24);return timed(e,e-a,'☀️🌙')},
+nestRing=i=>timed(S.nest[i].e,hatchTime[i],egg(6)),
+daily=()=>{const d=new Date().toDateString();return S.td?.d===d?S.td:(S.td={d,f:0,m:0,g:0,e:0})},
+dots=(k,n,h)=>`<div class="dots">${Array.from({length:n},(_,i)=>`<i class="${i<daily()[k]?'on':''}">${h}</i>`).join('')}</div>`;
+function incubate(i){const cost=i?20:8;if(S.nest[i]||S.ore<cost||!(i?eggNew():eggLeft()).length)return;
+ S.ore-=cost;S.nest[i]={e:Date.now()+hatchTime[i]};save();A.tab('home')}
 function plotPic(p,i,t){const l=remaining(p,t),d=phase(p,l),soil='<ellipse cx="32" cy="53" rx="30" ry="10" fill="#b97342"/><path stroke="#713b26" d="M12 53h4m30 3h5m-26 2h3"/>',
  plant=['<path stroke="white" d="M27 52h10m-5-5v10"/>','<g transform="translate(14 23) scale(.56)">'+sprout+'</g>',sprout+'<g transform="translate(12 18) scale(.62)">'+sprout+'</g>',p?`<g transform="translate(6 0) scale(.81)"><g class="bob">${SEEDS[p.k].h}</g></g>`:''][d];
- return btn('plot',art(soil+plant)+'<small>'+(!p?'種下':!l?'收成':(p.w?'':'💧')+'<span>'+clockLeft(l)+'</span>')+'</small>','',`data-i="${i}" data-d="${d}"`)}
-function field(){const t=Date.now();return `<div class="stage field">${bg('meadow')}<div class="spots">${plots().map((p,i)=>plotPic(p,i,t)).join('')}</div><p class="say">${msg||'點空土種下，再點一次澆水！'}</p></div><div class="panel seeds"><h2>選種子</h2><div class="tri">${SEEDS.map((a,i)=>btn('seed',art(a.h)+a.n+`<small>${a.m} 分鐘・${a.num} 份</small>`+(far()<a.lv?`<small>${a.lv} 級拿到</small>`:''),i==seed?'':'b',`data-i="${i}" aria-pressed="${i==seed}" ${far()<a.lv?'disabled':''}`)).join('')}</div>${btn('tab','回去探險','b','data-i="wild"')}</div>`}
-function farmTick(){if(paused||B||document.hidden||!$('#ov').hidden)return;
+ return btn('plot',(p?timed(p.e,span(SEEDS[p.k]),art(soil+plant)):art(soil+plant))+'<small>'+(!p?'種下':!l?'收成':(p.w?'🌱':'💧'))+'</small>','',`data-i="${i}" data-d="${d}"`)}
+function field(){const t=Date.now();return `<div class="stage field">${bg('meadow')}<div class="spots">${plots().map((p,i)=>plotPic(p,i,t)).join('')}</div><p class="say">${msg||'點空土種下，再點一次澆水！'}</p></div><div class="panel seeds"><h2>選種子</h2><div class="tri">${SEEDS.map((a,i)=>btn('seed',art(a.h)+a.n+`<small>${"⏳".repeat(i+1)}<br>${a.num} 份</small>`+(far()<a.lv?`<small>${a.lv} 級拿到</small>`:''),i==seed?'':'b',`data-i="${i}" aria-pressed="${i==seed}" ${far()<a.lv?'disabled':''}`)).join('')}</div>${btn('tab','回去探險','b','data-i="wild"')}</div>`}
+function updateRing(el,p){el.style.cssText=ringStyle(p);el.classList.toggle('full',p>=1);el.setAttribute('aria-label',ringLabel(p))}
+/* 時鐘倒退時也要修正完成時間，否則圓圈會一直停在起點 */
+function capTimers(now){
+ let changed=false;
+ function cap(v,len){if(v&&v.e>now+len){v.e=now+len;changed=true}}
+ S.nest.forEach((v,i)=>cap(v,hatchTime[i]));
+ S.farm.forEach(v=>{if(crop(v))cap(v,span(SEEDS[v.k]))});
+ if(changed)save(true)
+}
+function farmTick(){if(document.hidden)return;capTimers(Date.now());if(paused||B)return;
+ if(S.td?.d!==new Date().toDateString()){daily();msg='';if($('.ledger .goods [data-a="power"]'))shop();if($('#ov').hidden)draw()}
+ for(const el of document.querySelectorAll('.ring[data-end]')){const len=+el.dataset.len;if(el.dataset.end>Date.now()+len)el.dataset.end=Date.now()+len;updateRing(el,progress(+el.dataset.end,len))}
+ if(!$('#ov').hidden)return;
  const nav=$('#n .t-wild');if(nav&&S.lead&&S.seen?.wild)nav.classList.toggle('new',ripe());
  if(tab!='wild')return;
  if(!garden){const el=$('.garden small');if(el&&el.textContent!=farmTip())el.textContent=farmTip();return}
  const t=Date.now();plots().forEach((p,i)=>{if(!p)return;const el=$(`.field [data-i="${i}"]`),l=remaining(p,t);if(!el)return;
- const tip=$('.field .say');if(tip?.dataset.wait==i){tip.textContent=l?'還要 '+clockLeft(l):'可以收成了！';if(!l)delete tip.dataset.wait}
- if(el.dataset.d!=phase(p,l))el.outerHTML=plotPic(p,i,t);else if(l)el.querySelector('span').textContent=clockLeft(l)})}
+ const tip=$('.field .say');if(tip?.dataset.wait==i){tip.textContent=l?'正在長大，看看圓圈！':'可以收成了！';if(!l)delete tip.dataset.wait}
+ if(el.dataset.d!=phase(p,l))el.outerHTML=plotPic(p,i,t)})}
 const V={
 home(){if(S.egg>0)return`<div class="stage">${bg('home')}<button class="hero egg ${S.ek?'ce':''}" style="--s:${[0,.5,.65,.8,1,1.2,1.5][S.egg]}s" data-a="egg" aria-label="點蛋孵化">${egg(S.egg)}<span class="tap" aria-hidden="true"><svg viewBox="0 0 48 56"><path d="M17 30V9a5 5 0 0 1 10 0v15l12 3a6 6 0 0 1 5 7l-2 12a8 8 0 0 1-8 7H22a8 8 0 0 1-6-3L5 37a4.5 4.5 0 0 1 6-6z" fill="#fff" stroke="#123a35" stroke-width="4" stroke-linejoin="round"/></svg></span></button><p class="say">${S.egg>5?'蛋快要裂開了！快點點它':S.egg>2?'裂開了！繼續點':'快出來了！'}</p></div><div class="panel"><h2>${ids().length?'又有新的蛋':'你的第一顆蛋'}</h2><p>${S.ek?'彩蛋會孵出很特別的蜥蜴！':'會孵出 1～9 號的其中一隻初級蜥蜴。'}</p>${bar(6-S.egg,6)}</div>`;
- const p=S.pets[S.lead],t=tier(p.lv),max=p.lv>=MAX,k=meal(p),q=want();return`<div class="stage">${bg('home')}<button class="hero pet" style="--z:${Math.round(58+42*Math.min(1,(p.lv-1)/14))}%" data-a="pat" aria-label="摸摸${N[S.lead-1]}">${wsp(S.lead)}</button><button class="mycode gifts outfit" data-a="dress">${ACC[0].svg}換裝</button><button class="mycode gifts" data-a="gifts">${GIFT}送禮物</button><button class="mycode" data-a="pals">我的夥伴碼<b>${me()}</b></button><p class="say">${msg||(max?'我已經是最強的樣子了！':q?`我想要${q.n}！找到就能升級`:S.food[t]?'肚子餓了，想吃'+FOOD[t]:FOOD[t]+where(t))}</p></div><div class="panel"><div class="kv"><h2>${nm(S.lead)} <span class="star">${star(p.lv)}</span></h2><h2>等級 ${p.lv}</h2></div>${bar(max||q?1:p.xp,max||q?1:need(p.lv),'x')}<div class="kv"><span>${max?'已經最高等級':q?`吃飽了！去${AREA[q.a].n}找`:`再吃 ${need(p.lv)-p.xp} 份就升級`}</span><span>攻擊 ${atk(S.lead,p.lv)}　體力 ${hp(S.lead,p.lv)}</span></div>
+ const p=S.pets[S.lead],t=tier(p.lv),max=p.lv>=MAX,k=meal(p),q=want();return`<div class="stage">${bg('home')}<button class="hero pet" style="--z:${Math.round(58+42*Math.min(1,(p.lv-1)/14))}%" data-a="pat" aria-label="摸摸${N[S.lead-1]}">${wsp(S.lead)}</button><button class="mycode gifts outfit" data-a="dress">${ACC[0].svg}換裝</button><button class="mycode gifts" data-a="gifts">${GIFT}送禮物</button><div class="inc">${S.nest.map((v,i)=>v?btn('hatch',nestRing(i),'',`data-i="${i}" title="${i?'彩蛋':'神祕的蛋'}"`):'').join('')}</div><button class="mycode" data-a="pals">我的夥伴碼<b>${me()}</b></button><p class="say">${msg||(max?'我已經是最強的樣子了！':q?`我想要${q.n}！找到就能升級`:S.food[t]?'肚子餓了，想吃'+FOOD[t]:FOOD[t]+where(t))}</p></div><div class="panel"><div class="kv"><h2>${nm(S.lead)} <span class="star">${star(p.lv)}</span></h2><h2>等級 ${p.lv}</h2></div>${bar(max||q?1:p.xp,max||q?1:need(p.lv),'x')}<div class="kv"><span>${max?'已經最高等級':q?`吃飽了！去${AREA[q.a].n}找`:`再吃 ${need(p.lv)-p.xp} 份就升級`}</span><span>攻擊 ${atk(S.lead,p.lv)}　體力 ${hp(S.lead,p.lv)}</span></div>
  ${noSave?'<p class="warn"><b>這台裝置沒辦法存檔，關掉後進度會不見。</b></p>':''}<div class="tri">${q?btn('seek',`<span>${tre(q)}去找</span><small>${q.n}</small>`,'h1'):btn('feed',`<span>${GOODS[t]}餵${k>1?` ${k} 份`:'食'}</span><small>${FOOD[t]} ${S.food[t]}</small>`,'h1',S.food[t]&&!max?'':'disabled')}${btn('shop',`<span>${SHOPI}商店</span><small>${S.ore} 水晶</small>`,'h2')}${btn('swap',`<span>${SWAPI}換夥伴</span><small>有 ${cnt()} 隻</small>`,'h3')}</div></div>`},
-wild(){if(garden)return field();const q=want();if(clue?.includes('tre')&&q?.a!=area)clue=null;if(!clue)deal();return`<div class="stage s-${AREA[area].s}">${bg(AREA[area].s)}<div class="spots">${clue.map((k,i)=>`<button data-a="look" data-i="${i}" class="b-${k}" aria-label="查看有${cl(k)}的草叢">${bush(k)}<small>${cl(k)}</small></button>`).join('')}</div><p class="say">${msg||(q?q.a!=area?`${q.n}要到${AREA[q.a].n}找`:clue.includes('tre')?`看到${q.n}了！快點它`:`${q.n}還沒出現，先看看別的草叢`:S.lead?'有東西在動！點一點，看看誰躲在裡面':'先回家把蛋孵出來，再來探險')}</p></div><div class="panel">${btn('garden',art(sprout)+'種植物<small>'+farmTip()+'</small>','garden')}<div class="area">${AREA.map((a,i)=>`<button data-a="area" data-i="${i}" aria-pressed="${i==area}" class="${isOpen(i)?'':'shut'}"><span class="th">${bg(a.s)}</span>${a.n}${isOpen(i)?'':`<small>${a.lv} 級開放</small>`}</button>`).join('')}</div><h2>在${AREA[area].n}能遇到</h2><div class="list">${AREA[area].w.map(i=>`<div class="card ${own(i)?'':'no'}">${sp(i,own(i)?'':'un')}${own(i)?N[i-1]:'？？？'}</div>`).join('')}</div></div>`},
-mine(){const m=MINE[mine],lock=mine==S.mine;return`<div class="stage">${bg('cave')}<button class="rock" data-a="dig" aria-label="敲石頭">${rock(hits)}</button><div class="helper">${S.lead?sp(S.lead):''}</div><p class="say">${msg||(!S.lead?'先回家把蛋孵出來，再來挖礦':lock?'敲敲看，裡面好像有聲音':'點石頭挖水晶')}</p></div><div class="panel"><h2>${m.n}</h2><p>${lock?'還沒打通。強大的守護蜥蜴可能躲在裡面。':`已經打通，每敲開一顆得到 ${2+mine} 個水晶。`}</p><div class="mines">${MINE.map((x,i)=>`<button data-a="mine" data-i="${i}" aria-pressed="${i==mine}" class="${i>S.mine?'lock':''}">${x.n}${i>S.mine?'<small>未開放</small>':''}</button>`).join('')}</div></div>`},
-event(){const d=today(),big=!d.won,f=foe(),id=big?d.id:f,lk=S.mine<1;return`<div class="stage">${bg('event')}<div class="hero ${big?'gold':''}">${sp(id)}</div><p class="say">${big?`今天的${ZONE[zi(id)]}蜥蜴出現了！`:'新的對手來了！'}</p></div><div class="panel"><h2>${N[id-1]}</h2><p>${big?`只有今天會來！打贏有 ${10+bonus()} 個水晶${own(id)?'':'，牠還會加入你的圖鑑'}。`:`打贏有 ${5+bonus()} 個水晶${own(id)?'':'，牠還會加入你的圖鑑'}。明天會有新的厲害蜥蜴！`}</p>${lk?btn('evt','先打贏碎石洞才能參加','lock'):big?btn('evd','挑戰牠！','r')+btn('evt','先跟'+N[f-1]+'練習','b'):btn('evt','組隊挑戰','r')}</div>`},
+wild(){if(garden)return field();const q=want();if(clue?.includes('tre')&&q?.a!=area)clue=null;if(!clue)deal();return`<div class="stage s-${AREA[area].s}">${bg(AREA[area].s)}<div class="spots">${clue.map((k,i)=>`<button data-a="look" data-i="${i}" class="b-${k}" aria-label="查看有${cl(k)}的草叢">${bush(k)}<small>${cl(k)}</small></button>`).join('')}</div><p class="say">${msg||(q?q.a!=area?`${q.n}要到${AREA[q.a].n}找`:clue.includes('tre')?`找找看，哪裡有問號？`:`${q.n}還沒出現，先看看別的草叢`:S.lead?'有東西在動！點一點，看看誰躲在裡面':'先回家把蛋孵出來，再來探險')}</p></div><div class="panel"><div class="dots">今天的新朋友 ${dots('f',3,'🐾')}</div>${btn('garden',art(sprout)+'種植物<small>'+farmTip()+'</small>','garden')}<div class="area">${AREA.map((a,i)=>`<button data-a="area" data-i="${i}" aria-pressed="${i==area}" class="${isOpen(i)?'':'shut'}"><span class="th">${bg(a.s)}</span>${a.n}${isOpen(i)?'':`<small>${a.lv} 級開放</small>`}</button>`).join('')}</div><h2>在${AREA[area].n}能遇到</h2><div class="list">${AREA[area].w.map(i=>`<div class="card ${own(i)?'':'no'}">${sp(i,own(i)?'':'un')}${own(i)?N[i-1]:'？？？'}</div>`).join('')}</div></div>`},
+mine(){const m=MINE[mine],lock=mine==S.mine;return`<div class="stage">${bg('cave')}<button class="rock" data-a="dig" aria-label="敲石頭">${rock(hits)}${!lock&&daily().m>=10?'<b style="position:absolute;inset:45% 0;color:white">ᴗ　ᴗ　Zzz</b>':''}</button><div class="helper">${S.lead?sp(S.lead):''}</div><p class="say">${msg||(!S.lead?'先回家把蛋孵出來，再來挖礦':lock?'敲敲看，裡面好像有聲音':'點石頭挖水晶')}</p></div><div class="panel"><h2>${m.n}</h2>${dots('m',10,'🪨')}${!lock&&daily().m>=10?dayRing():''}<p>${lock?'還沒打通。強大的守護蜥蜴可能躲在裡面。':`已經打通，每敲開一顆得到 ${2+mine} 個水晶。`}</p><div class="mines">${MINE.map((x,i)=>`<button data-a="mine" data-i="${i}" aria-pressed="${i==mine}" class="${i>S.mine?'lock':''}">${x.n}${i>S.mine?'<small>未開放</small>':''}</button>`).join('')}</div></div>`},
+event(){const d=today(),big=!d.won,f=foe(),id=big?d.id:f,lk=S.mine<1;return`<div class="stage">${bg('event')}<div class="hero ${big?'gold':''}">${sp(id)}</div><p class="say">${big?`今天的${ZONE[zi(id)]}蜥蜴出現了！`:'新的對手來了！'}</p></div><div class="panel"><h2>${N[id-1]}</h2>${dots('e',3,'⭐')}${!big&&daily().e>=3?'<b>練習賽，不拿獎勵</b>':''}<p>${big?`只有今天會來！打贏有 ${10+bonus()} 個水晶${own(id)?'':'，牠還會加入你的圖鑑'}。`:daily().e>=3?'':`打贏有 ${5+bonus()} 個水晶${own(id)?'':'，牠還會加入你的圖鑑'}。明天會有新的厲害蜥蜴！`}</p>${lk?btn('evt','先打贏碎石洞才能參加','lock'):big?btn('evd','挑戰牠！','r')+btn('evt','先跟'+N[f-1]+'練習','b'):btn('evt','組隊挑戰','r')}</div>`},
 dex(){const n=cnt(),k=TITLE.filter(x=>n>=x[0]).length-1,nx=TITLE[k+1];return`<div class="panel"><div class="kv"><h2>蜥蜴圖鑑</h2><h2>${n} / ${OPEN}</h2></div>${bar(n,OPEN)}<p><b>稱號：${TITLE[k][1]}</b>${nx?`<br>再收集 ${nx[0]-n} 隻，就能成為「${nx[1]}」`:''}</p>${ZONE.map((z,q)=>`<h2>${z}蜥蜴區</h2><div class="list lazy">${Array.from({length:ZS[q+1]-ZS[q]},(_,k)=>ZS[q]+k).map(i=>i>94&&!own(i)?`<div class="card no hid"><b>？</b>隱藏版<small>${i} 號</small></div>`:own(i)?card(i,`${i} 號・等級 ${S.pets[i].lv}<span class="star"> ${star(S.pets[i].lv)}</span>`,'','info'):`<div class="card no">${sp(i,'un')}？？？<small>${i} 號</small></div>`).join('')}</div>`).join('')}${btn('backup','備份我的紀錄')}${btn('reset','全部重新開始','b')}</div>`}};
 function draw(){if(B)return;const top=tab=='dex'?$('#m').scrollTop:0;$('#m').innerHTML=V[tab]();$('#m').scrollTop=top;hud()}
 /* 下方選單的圖：每個都有臉（小總監的想法：要可愛、看得出可以點） */
@@ -409,8 +458,9 @@ function ready(){const b=B,tri=$('.tri');
  $('.foe').classList.toggle('up',b.up);$('[data-a=def]').classList.toggle('tip',b.up);tri.classList.remove('off');effects();busy=false}
 /* 復原藥膏（小總監的想法）：快輸的時候問要不要用，用了整隊補滿，繼續打同一隻 */
 function askHeal(){const b=B;beep([300,220],.2);box(`<h2>大家都沒力氣了！</h2><div class="tre">${GOODS[6]}</div><p><b>要用復原藥膏嗎？</b></p><p>整隊體力會補滿，繼續跟${N[b.id-1]}戰鬥！<br>對方還有 ${b.e} 體力，你有 ${S.heal} 個藥膏。</p><div class="row">${btn('lose','不用了','b')}${btn('heal','用藥膏！')}</div>`)}
-function end(win){if(memory?.end)queueMicrotask(()=>restTick());const b=B;B=null;T=null;busy=false;msg='';let t='';
- if(win){beep([523,659,784,1047],.13);const isNew=!own(b.id);if(b.evt){if(b.day)S.week=b.day;const o=(b.day?10:5)+bonus();S.ore+=o;t=`得到 ${o} 個水晶。`;if(isNew)join(b.id,5);if(!b.day)roll()}
+function end(win){if(memory?.end||asleep(new Date()))queueMicrotask(()=>restTick());const b=B;B=null;T=null;busy=false;msg='';let t='';
+ if(b.evt&&!b.day&&daily().e>=3){roll();save();draw();return box(`<h2>${win?'我們贏了！':'差一點點'}</h2>${sp(b.id)}<p>練習賽，不拿獎勵</p>${btn('shut','好！')}`)}
+ if(win){beep([523,659,784,1047],.13);const isNew=!own(b.id);if(b.evt){if(b.day)S.week=b.day;else daily().e++;const o=(b.day?10:5)+bonus();S.ore+=o;t=`得到 ${o} 個水晶。`;if(isNew)join(b.id,5);if(!b.day)roll()}
   else{const m=b.m;if(m==S.mine)S.mine++;S.ore+=6+m*3;join(b.id,3+m*3);hits=0;t=`得到 ${6+m*3} 個水晶，${MINE[m].n}打通了！`+(m<2?`野外新地區「${AREA[m+1].n}」也開放了。`:'')}
   /* 打贏對戰，戰鬥蜥蜴有時會跟來；最多連續 3 場沒有，第 4 場一定有 */
   const c=newIn(88,94);let dr=0;if(c.length){if(S.dry>2||Math.random()<.35){dr=pick(c);S.dry=0;join(dr,5)}else S.dry=(S.dry||0)+1}
@@ -495,7 +545,7 @@ const GIFT=art('<path d="M9 28h46v29H9z" fill="#ffd23c"/><path d="M5 18h54v12H5z
 const SHOPI=art('<path d="M10 28h44v28H10z" fill="#fff6dd"/><path d="M36 37h12v19H36z" fill="#a5683a"/><path d="M16 37h13v10H16z" fill="#aee6fb"/><path d="M10 8h44l6 18c0 4-3 6-7 6s-7-2-7-6c0 4-3 6-7 6s-7-2-7-6c0 4-3 6-7 6s-7-2-7-6c0 4-3 6-7 6s-7-2-7-6z" fill="#fff"/><path d="M19 8h9l-3 18c0 4-3 6-7 6s-7-2-7-6zM37 8h9l7 18c0 4-3 6-7 6s-7-2-7-6z" fill="#f0553f"/>'),SWAPI=art('<path d="M14 36c-2-18 8-26 18-26s20 8 18 26c-2 9-9 14-18 14s-16-5-18-14z" fill="#8fdc6a"/><path d="m24 11 4-7 4 6 4-6 4 7" fill="#ffb03c"/><circle cx="24" cy="25" r="6" fill="#fff"/><circle cx="40" cy="25" r="6" fill="#fff"/><g stroke="none" fill="#123a35"><circle cx="25" cy="26" r="3"/><circle cx="39" cy="26" r="3"/></g><path d="M25 38q7 6 14 0" fill="none"/><path d="M6 44c3 9 12 15 24 15M58 44c-3 9-10 14-18 15M3 50l3-7 7 3M61 50l-3-7-7 3" fill="none"/>');
 /* 復古記帳本商店（小總監的想法）：一格一張商品卡，右下角是現在有幾份 */
 function shop(just,styles=false){const cards=()=>ACC.map(({id,name,price,svg})=>{const poor=S.ore<price;return btn('buyStyle',`<b>${name}</b><span class="pic">${svg}</span><span class="tag">${has(id)?'已擁有':ico.gem+price+(poor?`<small>還差 ${price-S.ore}</small>`:'')}</span>`,'good',`data-i="${id}" ${poor||has(id)?'disabled':''}`)}).join('');
- const n=eggLeft().length,m=eggNew().length,good=(a,k,name,sub,own,price,ok)=>{const poor=S.ore<price,later=a=='power'&&ok&&ateToday();return`<button class="good${just===k?' got':''}" data-a="${a}" data-i="${k}" ${poor||!ok||later?'disabled':''}><b>${name}</b><small>${sub}</small><span class="pic">${GOODS[k]}<i>${own}</i>${just===k?`<em>+${k==6?1:k==7?5:3}</em>`:''}</span><span class="tag">${later?'明天再來':ok?ico.gem+price+(poor?`<small>還差 ${price-S.ore}</small>`:''):k>3?'都 100 級了':'都孵完了'}</span></button>`};
+ const n=eggLeft().length,m=eggNew().length,good=(a,k,name,sub,own,price,ok)=>{const poor=S.ore<price,later=a=='power'&&ateToday(),slot=+(a=='buyegg2'),sleep=k==3&&S.nest[slot];return`<button class="good${just===k?' got':''}" data-a="${a}" data-i="${k}" ${poor||!ok||later||sleep?'disabled':''}><b>${name}</b><small>${sub}</small><span class="pic">${GOODS[k]}<i>${own}</i>${just===k?`<em>+${k==6?1:k==7?5:3}</em>`:''}</span><span class="tag">${sleep?nestRing(slot):later?dayRing():ok?ico.gem+price+(poor?`<small>還差 ${price-S.ore}</small>`:''):k>3?'都 100 級了':'都孵完了'}</span></button>`};
  box(`<h2 class="sign">${SHOPI}蜥蜴商店</h2><div class="row tabs">${btn('shop','道具','',`aria-pressed="${!styles}"`)}${btn('styles','裝扮','',`aria-pressed="${styles}"`)}</div><p class="purse">我的水晶 ${ico.gem}<b>${S.ore}</b></p>${styles&&just?btn('now',acc(just).name+'・現在穿上','',`data-i="${just}"`):''}<div class="goods">${styles?cards():`${FOOD.map((f,k)=>good('buy',k,f,`${['1～4 級','5～9 級','10 級以上'][k]}吃・3 份`,'有 '+S.food[k],PRICE[k],1)).join('')}${good('buyegg',3,'神祕的蛋','會孵出新蜥蜴',n?`剩 ${n} 種`:'0',8,n)}${good('buyegg2',3,'彩蛋','會孵出彩蛋蜥蜴',m?`剩 ${m} 種`:'0',20,m)}${[4,5].map(k=>good('power',k,POW[k].n,'一天只能吃一顆','+'+POW[k].up+' 級',POW[k].c,ids().some(i=>S.pets[i].lv<MAX))).join('')}${good('balm',6,'復原藥膏','對戰輸了，救回整隊','有 '+(S.heal||0),HEAL,1)}${good('candy',7,'絕招軟糖','對戰直接放絕招','剩 '+(S.ult||0)+' 次',CANDY,1)}`}</div>${btn('shut','離開商店','b')}`,'ledger');$('.ledger').addEventListener('scroll',()=>{if($('.ledger')?.scrollTop>12)slid=true;moreHint()});peekHalf()}
 /* 商品放不下時，最下面一排露出一半，還會自己晃出來一下，提醒可以往下滑；滑過就不再晃（小總監的想法） */
 let slid=false;const moreHint=()=>{const b=$('.ledger');if(b)b.classList.toggle('nudge',!slid&&b.scrollHeight>b.clientHeight+24)};
@@ -522,6 +572,8 @@ function clean(x){
  opt(()=>s.mine=num(x.mine,MINE.length));opt(()=>s.egg=num(x.egg,6));if('ek'in x)opt(()=>s.ek=num(x.ek,1));
  if('far'in x)opt(()=>s.far=num(x.far,100));if('q'in x)opt(()=>s.q=num(x.q,Q.length));
  if(typeof x.fd=='string'&&/^\w{3} \w{3} \d{2} \d{4}$/.test(x.fd)&&new Date(x.fd).toDateString()===x.fd)s.fd=x.fd;
+ if(Array.isArray(x.nest)&&x.nest.length===2)x.nest.forEach((v,i)=>opt(()=>s.nest[i]={e:num(obj(v).e,8640000000000000,1)}));
+ opt(()=>{const v=obj(x.td),d=str(v.d);ok(d!='Invalid Date'&&new Date(d).toDateString()===d);s.td={d,f:num(v.f,3),m:num(v.m,10),g:num(v.g,10),e:num(v.e,3)}});
  if(Array.isArray(x.farm))s.farm=s.farm.map((_,i)=>crop(x.farm[i]));
  if(typeof x.snd=='boolean')s.snd=x.snd;
  for(const k of ['week','rd'])if(k in x)opt(()=>s[k]=str(x[k]));if(x.me)opt(()=>s.me=pal(x.me));
@@ -563,14 +615,81 @@ function compareSave(prev){
  const p=Object.values(pending.pets);
  box(`<h2>要換成這份紀錄嗎？</h2><p>現在：${cnt()} 隻、最高 ${top()} 級<br>備份：${p.length} 隻、最高 ${Math.max(0,...p.map(v=>v.lv))} 級</p><p>拿回後，現在的紀錄會被換掉。</p><p id="notice" role="alert"></p><div class="row">${btn('backup','取消','b')}${btn('restore','確定拿回')}</div>`)
 }
+/* 尋寶只在這次視窗有效 */
+let hunt=null,lastGame=-1,losses=0;
+function mix(a){for(let j=a.length-1;j>0;j--){const k=R(j+1);[a[k],a[j]]=[a[j],a[k]]}return a}
+function scatter(w,d){
+ const n=12+d*6,pool=[...TRE,{d:D.coin()},{d:D.gem()}].filter(q=>q.d!=w.d);
+ return mix(Array.from({length:n},(_,i)=>({q:i<=n/3?w:pick(pool),tint:i>d*2&&i<=n/3?100+R(151):0,spot:i>0&&i<=d*2})))
+}
+function puzzle(d){
+ const n=d?6:4;
+ for(;;){
+  const rows=mix(Array.from({length:12},(_,i)=>[i%3,Math.floor(i/6),Math.floor(i/3)%2])).slice(0,n),[f,s,b]=rows[0];
+  const hints=mix([[d?'它不在'+[...'紅黃藍'].filter((_,i)=>i!=f).join('花那裡，也不在')+'花那裡':'它在'+'紅黃藍'[f]+'花那裡',r=>r[0]==f],['它在比較'+(s?'大':'小')+'的那叢',r=>r[1]==s],['那叢'+(b?'有':'沒有')+'果子',r=>r[2]==b]]).slice(0,d?3:2);
+  const fits=(r,h)=>h.every(x=>x[1](r));
+  if(hints.every((_,i)=>rows.filter(r=>fits(r,hints.filter((_,j)=>i!=j))).length>1)&&rows.filter(r=>fits(r,hints)).length==1){
+   const target=rows[0];mix(rows);return{rows,hints,key:rows.indexOf(target)}
+  }
+ }
+}
+const shrub=bush('plain');
+function flowers([f,s,b]){
+ const color=['#ff3547','#ffdf29','#3184ff'][f];
+ return `<span style="width:${s?100:66}%">${shrub.replace('</svg>',`<g transform="translate(82 53)" stroke="#fff" stroke-width="3">${[0,72,144,216,288].map(a=>`<circle transform="rotate(${a})" cy="-19" r="14" fill="${color}"/>`).join('')}<circle r="10" fill="#fff"/></g>${b?'<text x="112" y="109" font-size="52">🍒</text>':''}</svg>`)}</span>`
+}
+function challenge(w){
+ const lv=S.pets[S.lead].lv,d=Math.max(0,(lv<10?0:lv<30?1:2)-(losses>=2));if(losses>=2)losses=0;
+ const mode=lastGame=pick([0,1,2].filter(k=>k!=lastGame&&(k!=1||!matchMedia('(prefers-reduced-motion: reduce)').matches)));
+ const h=hunt={w,lv,lead:S.lead,lives:[3,1,2][mode],lock:mode==1},n=3+d;
+ let items,tip,cols;
+ if(!mode){
+  const a=scatter(w,d);h.key=a.findIndex(v=>v.q===w&&!v.tint&&!v.spot);cols=d?6:4;
+  tip='找出一模一樣的'+tre(w);
+  items=a.map(({q,tint,spot})=>`<span style="transform:rotate(${R(31)-15}deg) scale(${.78+R(18)/100});${tint?'filter:brightness(.68) sepia(.8) saturate(5) hue-rotate('+tint+'deg)':''}">${spot?tre(q).replace('</svg>','<circle cx="32" cy="32" r="7" fill="#7b4bd6" stroke="#fff" stroke-width="3"/></svg>'):tre(q)}</span>${R(4)?'':'<i>🌿</i>'}`)
+ }else if(mode==1){
+  h.key=R(n);cols=n;tip='看好它躲在哪裡！';items=Array.from({length:n},(_,i)=>shrub+(i==h.key?'<i>'+tre(w)+'</i>':''))
+ }else{
+  const p=puzzle(d);cols=d?3:2;h.key=p.key;items=p.rows.map(flowers);tip=p.hints.map(x=>x[0]).join('<br>')
+ }
+ box(`<h2>${['找一找','看仔細','動動腦'][mode]}　<span id="lives">${'❤️'.repeat(h.lives)}</span></h2><div id="hint">${tip}</div><div class="hunt mode${mode}" style="--cols:${cols}">${items.map((x,i)=>btn('guess',x,'',`data-i="${i}" aria-label="選第${i+1}個" ${h.lock?'disabled':''}`)).join('')}</div>${btn('shut','離開','b')}`,'quest');
+ if(mode==1)track(h,n,d)
+}
+/* 每幀只累加看得到的時間，關閉就停止 */
+function track(h,n,d){
+ const els=[...document.querySelectorAll('.hunt button')],pic=$('.hunt i'),pos=els.map((_,i)=>i);
+ let time=0,last=0,step=0,a=h.key,b=a;
+ const speed=980-d*130;
+ function frame(t){
+  if(hunt!==h||!pic.isConnected||tab!='wild')return;
+  if(!paused&&!document.hidden){
+   time+=last?Math.min(60,t-last):0;
+   if(!step){pic.style.transform='translateY('+clamp((time-950)/6,0,100)+'%)';if(time>=1550){pic.hidden=true;step++;time=0}}
+   else{
+    if(a==b){if(step>1)a=R(n);b=(a+1+R(n-1))%n}
+    const u=Math.min(1,time/speed),v=(1-Math.cos(u*Math.PI))/2;
+    for(const i of [a,b]){const j=i==a?b:a;els[i].style.transform=`translate(${(pos[i]-i+(pos[j]-pos[i])*v)*100}%,${(i==a?-1:1)*36*Math.sin(u*Math.PI)}px)`}
+    if(u==1){[pos[a],pos[b]]=[pos[b],pos[a]];a=b;time=0;if(step++>=4+d*2){h.lock=false;els.forEach(e=>e.disabled=false);$('#hint').textContent='它在哪一叢？';return}}
+   }
+  }
+  last=t;requestAnimationFrame(frame)
+ }
+ requestAnimationFrame(frame)
+}
 const A={
+guess(i){const h=hunt;if(!h||paused||h.lock||!$('.hunt'))return;
+ if(+i===h.key){hunt=null;losses=0;if(h.lead===S.lead&&h.lv===S.pets[S.lead]?.lv&&want()?.d===h.w.d)A.grow(h.w);else A.shut();return}
+ const el=$(`.hunt [data-i="${i}"]`);if(!el||el.disabled)return;
+ el.disabled=true;el.classList.add('wob');beep([300,190],.1);$('#lives').textContent='❤️'.repeat(--h.lives);
+ if(!h.lives){hunt=null;losses++;clue=null;box('<h2 class="wob">被風吹走了，再去找找看</h2>'+btn('shut','再去找'))}
+},
 garden(){garden=true;seed=SEEDS.filter(a=>a.lv<=far()).length-1;msg='';draw()},
 seed(k){if(SEEDS[k]?.lv<=far()){seed=+k;msg='點空土，種'+SEEDS[k].n+'！';draw()}},
 plot(i){if(!S.lead)return egg1();const f=plots(),p=f[i],a=SEEDS[p?p.k:seed],now=Date.now(),left=remaining(p,now);
  if(!p){f[i]={k:seed,e:now+span(a),w:0};msg='種下'+a.n+'了！點它澆水'}
  else if(!left){const t=tier(S.pets[S.lead].lv);S.food[t]+=a.num;f[i]=null;msg=`收成${a.n}！得到 ${a.num} 份${FOOD[t]}`;beep([523,659,784],.1)}
- else if(!p.w){p.w=1;p.e=now+Math.max(0,left-span(a)/3);msg=p.e==now?'澆好水，可以收成了！':'澆好水，長得更快了！'}
- else{const tip=$('.field .say');tip.dataset.wait=i;tip.textContent='還要 '+clockLeft(left);return}
+ else if(!p.w){p.w=1;p.e=now+Math.max(0,left-span(a)/5);msg=p.e==now?'澆好水，可以收成了！':'澆好水，長得更快了！'}
+ else{const tip=$('.field .say');tip.dataset.wait=i;tip.textContent='正在長大，看看圓圈！';return}
  S.farm=f;save();draw()},
 
 pack,backFight,applyItem,
@@ -591,7 +710,7 @@ restore(){if(!pending)return;const raw=JSON.stringify(pending),prev=readKey(PREV
 
 goal(){const g=Q[S.q];if(!g)return;if(g[1]()<g[2]){A.tab(g[3]);if(g[3]=='mine')hud();return}S.ore+=g[4];S.q++;save();beep([523,659,784,1047],.09);draw();const x=Q[S.q];box(`<h2>目標完成！</h2>${S.lead?sp(S.lead,'hop'):''}<p>得到 ${g[4]} 個水晶。${x?`<br><b>下一個目標：${x[0]}</b>`:'<br>所有目標都完成了，你是真正的蜥蜴大師！'}</p>${btn('shut','好！')}`)},
 tab(i){garden=false;shut();P=F=T=null;if(i=='mine')mine=Math.min(S.mine,3);tab=i;msg='';hits=0;draw();$('#m').scrollTop=0},snd(){S.snd=!S.snd;save();hud();beep(600)},shut(){shut();F=T=P=null;draw()},
-egg(){S.egg--;beep(300+(6-S.egg)*60);if(S.egg<=0){const i=pick(S.ek&&eggNew().length?eggNew():eggLeft().length?eggLeft():eggNew());join(i);S.lead=i;S.egg=S.ek=0;clue=null;save();draw();beep([523,659,784],.13);box(`<h2>${N[i-1]}誕生了！</h2>${sp(i,'hop')}<p>圖鑑 ${i} 號，${ZONE[zi(i)]}蜥蜴。餵牠吃東西，帶牠去冒險吧！</p><div class="row">${btn('name','取名字','b',`data-i="${i}"`)}${btn('shut','一起出發')}</div>`)}else{save();draw();$('.hero').classList.add('wob');for(let i=0;i<7;i++)fx('chip','',650,`--x:${(i-3)*34+R(20)-10}px;--y:${-50-R(70)}px;--r:${R(360)}deg`)}},
+egg(){if(!S.egg)return;S.egg--;beep(300+(6-S.egg)*60);if(S.egg<=0){const i=pick(S.ek?eggNew():eggLeft());if(!i){S.ek=0;S.ore+=20;save();draw();return box('<h2>這些蜥蜴都到齊了！</h2><p>得到 20 個水晶！</p>'+btn('shut','好！'))}join(i);S.lead=i;S.egg=S.ek=0;clue=null;save();draw();beep([523,659,784],.13);box(`<h2>${N[i-1]}誕生了！</h2>${sp(i,'hop')}<p>圖鑑 ${i} 號，${ZONE[zi(i)]}蜥蜴。餵牠吃東西，帶牠去冒險吧！</p><div class="row">${btn('name','取名字','b',`data-i="${i}"`)}${btn('shut','一起出發')}</div>`)}else{save();draw();$('.hero').classList.add('wob');for(let i=0;i<7;i++)fx('chip','',650,`--x:${(i-3)*34+R(20)-10}px;--y:${-50-R(70)}px;--r:${R(360)}deg`)}},
 pat(){msg=pick(['好舒服！','再摸一下嘛','最喜歡你了','今天要去哪裡冒險？','嘶嘶！']);draw();anim('.hero .sp','hop');beep([500,700],.07)},
 feed(){const p=S.pets[S.lead],t=tier(p.lv);if(!S.food[t]||p.lv>=MAX||want())return;const k=meal(p);S.food[t]-=k;p.xp+=k;msg='好好吃！';const full=p.xp>=need(p.lv);
  if(full&&p.lv<2)return A.grow();
@@ -607,18 +726,19 @@ lose(){if(!B||B.h>0)return;end(false)},
 power(k){if(ateToday())return;const f=POW[k];if(!f||S.ore<f.c)return;pk=k;box(`<h2>${f.n}要給誰吃？</h2><div class="list">${ids().filter(i=>S.pets[i].lv<MAX).map(i=>card(i,`${S.pets[i].lv} → <b>${Math.min(MAX,S.pets[i].lv+f.up)} 級</b>`,'','eat')).join('')}</div>${btn('shop','先不要','b')}`)},
 eat(i){if(ateToday())return;i=+i;const p=S.pets[i],f=POW[pk];if(S.ore<f.c||!p||p.lv>=MAX)return;const op=AREA.map((a,k)=>isOpen(k)),before=far(),was=p.lv;S.fd=new Date().toDateString();S.ore-=f.c;p.lv=Math.min(MAX,p.lv+f.up);p.xp=0;delete p.t;clue=null;msg='';save();draw();beep([400,523,659,784,1047,1319],.1);const nw=AREA.filter((a,k)=>!op[k]&&isOpen(k));
  box(`<h2>${nm(i)}${pk==5?'黑化':'變強'}了！</h2>${sp(i,pk==5?'hop dark':'hop')}<div class="star" style="font-size:32px;line-height:1">${star(p.lv)}</div><p><b>等級 ${was} → ${p.lv}</b>${seedNews(before)}${nw.length?`<br>新領域「${nw.map(a=>a.n).join('、')}」開放了！`:''}</p>${btn('shut','好厲害！')}`)},
-buyegg2(){if(S.ore<20||!eggNew().length)return;S.ore-=20;S.egg=6;S.ek=1;save();shut();tab='home';draw()},
-buyegg(){if(S.ore<8||!eggLeft().length)return;S.ore-=8;S.egg=6;S.ek=0;save();shut();tab='home';draw()},
+buyegg2(){incubate(1)},buyegg(){incubate(0)},
+hatch(i){if(S.egg||!S.nest[i])return;if(S.nest[i].e>Date.now()){msg='蛋在睡覺，看看圓圈！';return draw()}
+ S.nest[i]=null;S.egg=6;S.ek=+i;msg='';save();draw()},
 swap(){box(`<h2>選一隻一起生活</h2><div class="list">${ids().map(i=>card(i,'等級 '+S.pets[i].lv,i==S.lead?'on':'','lead')).join('')}</div>${btn('shut','關閉','b')}`)},
 lead(i){S.lead=+i;clue=null;miss=0;save();msg='';shut();tab='home';draw()},
 area(i){garden=false;if(!isOpen(i)){if(!S.lead)return egg1();const a=AREA[i];return box(`<h2>${a.n}還沒開放</h2><div class="th big">${bg(a.s)}</div><p>把一隻蜥蜴養到 <b>${a.lv} 級</b>，就可以進去！${i<3?`<br>打贏${MINE[i-1].n}也可以進去。`:''}</p><p>現在最高 ${far()} 級</p>${btn('shut','我要加油')}`)}area=+i;clue=null;msg='';draw();$('#m').scrollTop=0},
-look(k){if(!S.lead)return egg1();const a=AREA[area],c=clue?.[k]||'liz',w=want();clue=null;if(c=='tre'&&w)return A.grow(w);const h=HID[area];if(h&&!own(h)&&Math.random()<.1){beep([400,600,900,1200],.1);return meet(h)}if(c=='liz'){const n=a.w.filter(i=>!own(i));beep([700,500,700],.08);return meet(n.length&&Math.random()<.8?pick(n):pick(a.w))}
- if(c=='food'){const f=Math.random()<.5?tier(S.pets[S.lead].lv):pick(a.f),g=a.f.includes(f)?f:pick(a.f),m=3+R(3);S.food[g]+=m;msg=`找到 ${m} 份${FOOD[g]}！`}else{const m=2+R(3)+(area>2?2:0);S.ore+=m;msg=`草叢裡有 ${m} 個水晶！`}save();beep([500,650],.08);draw()},
-near(){if(!F||!T)return;const g=grade();F.n--;if(g)F.ok++;beep(g?[600,800]:200,.08);if(F.ok>1){const i=F.i,nw=!own(i);F=T=null;if(nw)join(i,Math.min(10,1+area*2));else S.ore+=2;save();return box(`<h2>${nw?N[i-1]+'成為夥伴！':N[i-1]+'記得你！'}</h2>${sp(i,'hop')}<p>${nw?`圖鑑 ${i} 號，${ZONE[zi(i)]}蜥蜴。`:'送你 2 個水晶當禮物。'}</p>${btn('shut','太好了')}`)}
+look(k){if(!S.lead)return egg1();const a=AREA[area],c=clue?.[k]||'liz',w=want();clue=null;if(c=='tre'&&w)return challenge(w);const h=HID[area],td=daily(),known=[...a.w,h].filter(i=>i&&own(i));if(td.f<3&&h&&!own(h)&&Math.random()<.1){beep([400,600,900,1200],.1);return meet(h)}if(c=='liz'&&td.f>=3&&known.length)return meet(pick(known));if(c=='liz'&&td.f<3){const n=a.w.filter(i=>!own(i));beep([700,500,700],.08);return meet(n.length&&Math.random()<.8?pick(n):pick(a.w))}
+ if(c!='gem'||td.g>=10){const f=Math.random()<.5?tier(S.pets[S.lead].lv):pick(a.f),g=a.f.includes(f)?f:pick(a.f),m=3+R(3);S.food[g]+=m;msg=`找到 ${m} 份${FOOD[g]}！`}else{td.g++;const m=2+R(3)+(area>2?2:0);S.ore+=m;msg=`草叢裡有 ${m} 個水晶！`}save();beep([500,650],.08);draw()},
+near(){if(!F||!T)return;const g=grade();F.n--;if(g)F.ok++;beep(g?[600,800]:200,.08);if(F.ok>1){const i=F.i,nw=!own(i);F=T=null;const td=daily(),food=tier(S.pets[S.lead].lv),gift=td.g<10;if(nw){td.f++;join(i,Math.min(10,1+area*2))}else if(gift){td.g++;S.ore+=2}else S.food[food]+=2;save();return box(`<h2>${nw?N[i-1]+'成為夥伴！':N[i-1]+'記得你！'}</h2>${sp(i,'hop')}<p>${nw?`圖鑑 ${i} 號，${ZONE[zi(i)]}蜥蜴。${td.f==3?'今天的冒險完成了！':''}`:gift?'送你 2 個水晶當禮物。':`送你 2 份${FOOD[food]}！`}</p>${btn('shut','太好了')}`)}
  if(F.ok+F.n<2){const i=F.i;F=T=null;return box(`<h2>牠害羞跑走了</h2>${sp(i)}<p>沒關係，下次還會再遇到。</p>${btn('shut','繼續找')}`)}{const n=performance.now(),u=(n-T.t)/1000/T.sp%1;T.sp*=.9;T.t=n-u*T.sp*1000}meetDraw(g?'牠靠近了一點！':'牠嚇了一跳')},
 mine(i){if(i>S.mine)return locked(MINE[i].n,i-1);mine=+i;hits=0;msg='';draw()},
-dig(){if(!S.lead)return egg1();hits++;beep(180+hits*30,.08,'square');if(mine==S.mine&&hits>=3){hits=0;const m=MINE[mine];msg='挖不動！裡面有很強的蜥蜴';draw();return prep({...m,m:mine})}
- if(hits>3){hits=0;const c=2+mine;S.ore+=c;save();msg=`敲開了！得到 ${c} 個水晶`;beep([700,900],.08)}else msg='';draw();$('.rock').classList.add('wob');anim('.helper .sp','hop')},
+dig(){if(!S.lead)return egg1();if(mine<S.mine&&daily().m>=10){msg='石頭睡著了，讓它休息吧';return draw()}hits++;beep(180+hits*30,.08,'square');if(mine==S.mine&&hits>=3){hits=0;const m=MINE[mine];msg='挖不動！裡面有很強的蜥蜴';draw();return prep({...m,m:mine})}
+ if(hits>3){daily().m++;hits=0;const c=2+mine;S.ore+=c;save();msg=`敲開了！得到 ${c} 個水晶`;beep([700,900],.08)}else msg='';draw();$('.rock').classList.add('wob');anim('.helper .sp','hop')},
 evt(){if(S.mine<1)return locked('活動',0);prep({id:foe(),evt:1})},
 evd(){if(S.mine<1)return locked('活動',0);const d=today();if(d.won)return draw();prep({id:d.id,evt:1,day:d.k})},
 pick(i){i=+i;P.team=P.team.includes(i)?P.team.filter(x=>x!=i):P.team.length<3?[...P.team,i]:P.team;const s=$('#ov .list').scrollTop,c=$('#code')?.value;prepDraw();$('#ov .list').scrollTop=s;if(c)$('#code').value=c},
@@ -639,34 +759,81 @@ fight(){if(P?.team.length)fight()},atk(){turn('atk')},def(){turn('def')},sup(){i
 info(i){i=+i;const p=S.pets[i];box(`<h2>${nm(i)}</h2>${wsp(i)}<p>${i} 號 ${N[i-1]}・${ZONE[zi(i)]}・等級 ${p.lv}<br>攻擊 ${atk(i,p.lv)}　體力 ${hp(i,p.lv)}</p>${btn('dress','換裝','',`data-i="${i}"`)}<div class="row">${btn('name','取名字','b',`data-i="${i}"`)}${cnt()>1?btn('gift','送給朋友','b',`data-i="${i}"`):''}</div><div class="row">${btn('shut','關閉','b')}${btn('lead','帶牠回家','',`data-i="${i}"`)}</div>`)},
 reset(){box(`<h2>真的要重新開始？</h2><p>蜥蜴和水晶會重新開始，夥伴碼和夥伴選單會留著。後悔的話，可以到「備份我的紀錄」找回上一份。</p><div class="row">${btn('shut','不要')}${btn('wipe','全部清除','r')}</div>`)},
 wipe(){if(!remember())return box(`<p role="alert">存不下上一份紀錄，請先清出空間再試。</p>${btn('shut','知道了')}`);S={...fresh(),me:me(),pals:S.pals,got:S.got,gn:S.gn,sent:S.sent};save();area=mine=0;tab='home';A.shut()}};
-document.addEventListener('click',e=>{if(paused)return;const b=e.target.closest('[data-a]');if(!b||b.disabled||!b.dataset.a)return;const a=b.dataset.a,n=rang;A[a]?.(b.dataset.i);
+document.addEventListener('click',e=>{if(!paused&&bedtime(new Date(),B))restTick();if(paused)return;const b=e.target.closest('[data-a]');if(!b||b.disabled||!b.dataset.a)return;const a=b.dataset.a,n=rang;A[a]?.(b.dataset.i);
  /* 沒有專屬音效的按鈕，補一個共用的聲音：關閉往下、打開往上、提醒較低 */
  if(rang==n&&a!='snd'&&!(busy&&/^(atk|def|sup)$/.test(a)))$('#ov [role=alert]')||b.classList.contains('lock')?beep([260,200],.09):/^(shut|palback)$/.test(a)?beep([620,460],.05):a=='fight'?beep([392,523,659],.09,'square'):beep([520,680],.05)});
 /* 玩 PLAY 分鐘，休息 REST；各分頁共用上次遊玩時間 */
 const RK='lizard-game-rest',MIN=60000,PLAY=30,REST=15*MIN,screenRest=$('#rest');
 let memory=null,offline=false,paused=false,readyPlay=false,freezeAt=0,resumeTurn=null,activeFrom=Date.now();
+const BED=20,WAKE=6,asleep=d=>d.getHours()>=BED||d.getHours()<WAKE,
+yawn=d=>d.getHours()==BED-1&&d.getMinutes()>=55,
+bedtime=(d,battle)=>asleep(d)&&!(battle&&d.getHours()==BED&&d.getMinutes()<3),
+sunrise=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate(),WAKE).getTime(),
+wakeKey=RK+'-wake',warnKey=RK+'-warn',usual=$('#remind').textContent;
+let night=false,morning=false,checked=Date.now(),warned='',noticeTimer;
+function remind(t){const e=$('#remind');e.textContent=t;e.hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>e.hidden=true,5000)}
+function freeze(){
+ if(!paused){paused=true;freezeAt=performance.now();save(true)}
+ $('#remind').hidden=true;$('#app').inert=$('#ov').inert=true;screenRest.hidden=false;screenRest.focus()
+}
+/* 睡覺時戴眼罩：位置跟眼鏡一樣，原本的裝扮也留著 */
+const MASK=art('<path d="M5 24q27-10 54 0 3 22-13 23-9 0-14-9-5 9-14 9-16-1-13-23z" fill="#8f7bea"/><path d="M13 32q6 6 12 0M39 32q6 6 12 0" fill="none" stroke="#fff"/>'),
+napping=i=>wsp(i).replace(/<\/span><\/span><\/span>$/,`<span data-w="z" style="${pos(place(i,'c'))}">${MASK}</span>$&`);
+function sleepView(){
+ const pets=ids().filter(i=>i!=S.lead).slice(0,4),positions=[26,74,10,90];
+ const group=[...pets,S.lead].map((i,j)=>`<div class="sleeper ${j==pets.length?'main':''}" style="left:${j==pets.length?50:positions[j]}%;animation-delay:-${j*.7}s">${i?napping(i):egg(6)}</div>`).join('');
+ const stars=Array.from({length:40},(_,i)=>`<i style="left:${(i*37+3)%98}%;top:${(i*i*7+i*13+3)%96}%;font-size:${8+i%4*4}px">✦</i>`).join('');
+ return `<div class="stars" aria-hidden="true">${stars}</div><div class="sky"><div class="moon"></div><h2>晚安，大家都睡著了</h2><div class="bed">${group}<b>Zzz</b></div><p>紀錄都存好了，太陽出來再見！</p></div>`
+}
+function nightTick(d,r){
+ const now=+d,day=d.toDateString(),rise=sunrise(d),crossed=checked<rise&&now>=rise;checked=now;
+ if(yawn(d)&&!paused&&warned!=day&&readKey(warnKey)!=day){warned=day;putKey(warnKey,day);remind('蜥蜴打哈欠了，快要睡覺囉')}
+ if(bedtime(d,B&&!paused)){
+  if(!night||morning){
+   freeze();night=true;morning=readyPlay=false;putKey(wakeKey,'1');
+   screenRest.classList.add('night');screenRest.innerHTML=sleepView()
+  }
+  return true
+ }
+ if(asleep(d))return false;
+ if(!night&&!crossed&&!(r?.t&&r.t<rise)&&readKey(wakeKey)!='1')return false;
+ if(!morning){
+  freeze();night=morning=true;readyPlay=false;screenRest.classList.remove('night');
+  screenRest.innerHTML=`<div class="box"><h2>${d.getHours()<11?'早安！':''}大家睡飽了${d.getHours()<11?'':'！'}</h2><button id="wake">起床囉</button></div>`;
+  $('#wake').focus();$('#wake').onclick=()=>{
+   if(asleep(new Date()))return restTick();
+   let v=memory||r;try{v=JSON.parse(localStorage.getItem(RK))||v}catch{}
+   const t=Date.now();if(!v||v.t<sunrise(new Date())||!v.t){
+    memory={...v,u:0,t,end:v?.end>t?v.end:0};if(!putKey(RK,JSON.stringify(memory)))offline=true
+   }
+   putKey(wakeKey,'0');checked=t;night=morning=false;screenRest.innerHTML='';
+   if(readKey(K)&&readKey(K)!==lastRaw){location.reload();return}
+   if(v?.g||v?.end>t)return restTick();
+   resumeGame()
+  }
+ }
+ return true
+}
 function restTick(start=false){
  if(document.hidden&&!start)return;
  const now=Date.now(),valid=v=>Number.isFinite(v)&&v>=0?v:0;
  let r=memory;
  if(!offline)try{r=JSON.parse(localStorage.getItem(RK))}catch{if(!r)r={}}
+ if(nightTick(new Date(now),r))return;
  let u=valid(r?.u),t=valid(r?.t),end=Math.min(valid(r?.end),now+REST);
  let p=r?.p?1:0,g=r?.g?1:0,c=valid(r?.c);
  if(end&&end<=now){u=end=0;t=now}
  else if(!end&&!paused&&!g&&!document.hidden){
   if(now-t>=REST){u=0;t=now}
   const before=u;u+=Math.max(0,Math.min(now-Math.max(t,activeFrom),2000));t=now;
-  if(before<(PLAY-2)*MIN&&u>=(PLAY-2)*MIN){const e=$('#remind');e.hidden=false;setTimeout(()=>e.hidden=true,5000)}
+  if(before<(PLAY-2)*MIN&&u>=(PLAY-2)*MIN&&!yawn(new Date(now)))remind(usual)
   if(u>=PLAY*MIN){end=now+REST;p=0;g=1;c=end}
  }
  if(!end&&paused&&readyPlay&&!valid(r?.end))return;
  memory={u,t,end,p,g,c};if(!offline&&!putKey(RK,JSON.stringify(memory)))offline=true;
  if(end&&B&&!paused&&end-now>REST-3*MIN)return;
  if(!end&&!paused&&!valid(r?.end)&&!g)return;
- if(!paused){
-  paused=true;freezeAt=performance.now();save(true);$('#remind').hidden=true;
-  $('#app').inert=$('#ov').inert=true;screenRest.hidden=false;screenRest.focus()
- }
+ if(!paused)freeze()
  if(!end){
   readyPlay=true;
   if(g){screenRest.innerHTML=`<div class="box"><h2>休息好了！</h2><button id="crack" class="wob" style="--h:${hue()}deg" aria-label="點蛋孵化">${egg(1)}</button><p><b>蛋在動了，點點看！</b></p></div>`;$('#crack').onclick=openRest;$('#crack').focus()}
@@ -675,10 +842,10 @@ function restTick(start=false){
  }
  readyPlay=false;
  if(!$('#remaining')){
-  screenRest.innerHTML=`<div class="box"><h2>${p?'噓，蛋在睡覺':'休息時間到了！'}</h2><div class="nest${p?' in':''}" style="--h:${hue()}deg">${egg(6)}</div><p>${p?`<b>裡面是什麼呢？</b><br>去喝水、動一動，時間到再回來孵！`:`<b>把蛋放進窩裡，牠要安靜睡 ${REST/MIN} 分鐘。</b>`}</p>${p?'':'<button id="place">把蛋放進窩裡</button>'}<b id="remaining" role="timer"></b><p><small>${noSave?'這台裝置無法存檔，請不要關掉遊戲。':'紀錄都存好了，不會不見。'}</small></p></div>`;
+  screenRest.innerHTML=`<div class="box"><h2>${p?'噓，蛋在睡覺':'休息時間到了！'}</h2><div class="nest${p?' in':''}" style="--h:${hue()}deg">${egg(6)}</div><p>${p?`<b>裡面是什麼呢？</b><br>去喝水、動一動，時間到再回來孵！`:`<b>把蛋放進窩裡，等圓圈變滿。</b>`}</p>${p?'':'<button id="place">把蛋放進窩裡</button>'}<div id="remaining">${ring(progress(end,REST),'💤')}</div><p><small>${noSave?'這台裝置無法存檔，請不要關掉遊戲。':'紀錄都存好了，不會不見。'}</small></p></div>`;
   const e=$('#place');if(e)e.onclick=()=>{let v=memory;try{v=JSON.parse(localStorage.getItem(RK))||v}catch{}memory={...v,p:1};putKey(RK,JSON.stringify(memory));beep([523,440,392],.2,'sine');screenRest.innerHTML='';restTick()}
  }
- const n=Math.ceil((end-now)/1000);$('#remaining').textContent=[Math.floor(n/60),n%60].map(v=>String(v).padStart(2,'0')).join(':')
+ updateRing($('#remaining .ring'),progress(end,REST))
 }
 /* 休息驚喜蛋：每天第一顆抽新蜥蜴或裝扮；之後從 GIFTS 抽，全部開過一輪才會重複（S.rb＝這一輪還沒開的） */
 const restEgg=()=>{const a=newIn(1,30),b=newIn(81,87);return b.length&&(!a.length||Math.random()<.3)?b:a},gold=()=>S.lead&&S.rd!=new Date().toDateString();
@@ -692,12 +859,14 @@ const GIFTS=[()=>{S.ore+=20;return[ico.gem,'水晶蛋！','得到 20 個水晶�
 const surprise=()=>{const all=GIFTS.map((_,k)=>k);if(!Array.isArray(S.rb)||!S.rb.length)S.rb=all;else if(S.prevGift==null&&S.rb.every(j=>j<6))S.rb.push(...all.slice(6));const pool=S.rb.filter(j=>j!==S.prevGift),k=pick(pool.length?pool:S.rb);S.rb.splice(S.rb.indexOf(k),1);S.prevGift=k;return GIFTS[k]()};
 const hue=()=>Math.floor((memory?.c||0)/1000)%8*45;
 function restDone(h){screenRest.innerHTML=`<div class="box">${h}<button id="resume">繼續玩</button></div>`;
- $('#resume').onclick=()=>{restTick();if(!readyPlay)return;
+ $('#resume').onclick=()=>{restTick();if(readyPlay&&!night)resumeGame()};
+ $('#resume').focus()}
+function resumeGame(){
+  if(!B&&readKey(K)&&readKey(K)!==lastRaw){location.reload();return}
   if(T&&!B?.menu)T.t+=performance.now()-freezeAt;
   paused=readyPlay=$('#app').inert=$('#ov').inert=false;screenRest.hidden=true;screenRest.innerHTML='';
-  activeFrom=Date.now();resumeTurn?.();resumeTurn=null;if(B){effects();bars();if(B.menu)packDraw()}else if($('#ov').hidden)draw()};
- $('#resume').focus()}
-function openRest(){let v=memory;try{v=JSON.parse(localStorage.getItem(RK))||v}catch{}
+  activeFrom=Date.now();resumeTurn?.();resumeTurn=null;if(B){effects();bars();if(B.menu)packDraw()}else if(hunt&&(hunt.lead!==S.lead||hunt.lv!==S.pets[S.lead]?.lv||want()?.d!==hunt.w.d))A.shut();else if($('#ov').hidden)draw();farmTick()}
+function openRest(){if(asleep(new Date()))return restTick();let v=memory;try{v=JSON.parse(localStorage.getItem(RK))||v}catch{}
  if(!v.g)return restDone('<h2>休息好了！</h2>');
  memory={...v,g:0,p:0};putKey(RK,JSON.stringify(memory));
  if(!B&&readKey(K)!==lastRaw&&readKey(K))loadGame();
@@ -707,12 +876,12 @@ function openRest(){let v=memory;try{v=JSON.parse(localStorage.getItem(RK))||v}c
  }
  if(!h){const [p,t,m]=surprise();h=`<h2>${t}</h2><div class="nest">${p}</div><p><b>${m}</b></p>`}
  save();hud();beep([523,659,784,1047],.13);restDone(h)}
-loadGame();setInterval(farmTick,1000);restTick(true);setInterval(()=>restTick(),1000);
+loadGame();capTimers(Date.now());daily();setInterval(farmTick,1000);restTick(true);setInterval(()=>restTick(),1000);
 document.addEventListener('visibilitychange',()=>{activeFrom=Date.now();restTick()});
 addEventListener('storage',e=>{if(e.key==RK&&!document.hidden){let end;try{end=JSON.parse(e.newValue)?.end}catch{}if(!!end!==!!memory?.end)restTick()}});
 
 /* 有新版就自動換上，不等手機的舊畫面過期；戰鬥或視窗打開時不打斷 */
-const VER='20261220e',fresher=async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^\w{9,12}$/.test(v)&&v!=VER&&!paused&&!B&&!P&&!F&&$('#ov').hidden&&!location.search.includes(v))location.replace('?v='+v)}catch{}};
+const VER='20261220f',fresher=async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^\w{9,12}$/.test(v)&&v!=VER&&!paused&&!B&&!P&&!F&&$('#ov').hidden&&!location.search.includes(v))location.replace('?v='+v)}catch{}};
 if(location.hostname.endsWith('github.io')){fresher();document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresher()})}
-if(hot?.ready)hot.ready(d=>{if(d?.food)S={...S,...d};draw()});else draw();
+if(hot?.ready)hot.ready(d=>{if(d?.food)S={...S,...d};if(!paused)draw()});else if(!paused)draw();
 }</script></body></html>
