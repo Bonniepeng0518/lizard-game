@@ -765,9 +765,10 @@ document.addEventListener('click',e=>{if(!paused&&bedtime(new Date(),B))restTick
 /* 玩 PLAY 分鐘，休息 REST；各分頁共用上次遊玩時間 */
 const RK='lizard-game-rest',MIN=60000,PLAY=30,REST=15*MIN,screenRest=$('#rest');
 let memory=null,offline=false,paused=false,readyPlay=false,freezeAt=0,resumeTurn=null,activeFrom=Date.now();
-const BED=20,WAKE=6,asleep=d=>d.getHours()>=BED||d.getHours()<WAKE,
-yawn=d=>d.getHours()==BED-1&&d.getMinutes()>=55,
-bedtime=(d,battle)=>asleep(d)&&!(battle&&d.getHours()==BED&&d.getMinutes()<3),
+/* 平常 20 點睡覺；LATE 列出當天例外的睡覺時間，過了那天就自動失效 */
+const LATE={'Wed Dec 23 2026':21},bed=d=>LATE[d.toDateString()]||20,WAKE=6,asleep=d=>d.getHours()>=bed(d)||d.getHours()<WAKE,
+yawn=d=>d.getHours()==bed(d)-1&&d.getMinutes()>=55,
+bedtime=(d,battle)=>asleep(d)&&!(battle&&d.getHours()==bed(d)&&d.getMinutes()<3),
 sunrise=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate(),WAKE).getTime(),
 wakeKey=RK+'-wake',warnKey=RK+'-warn',usual=$('#remind').textContent;
 let night=false,morning=false,checked=Date.now(),warned='',noticeTimer;
@@ -881,7 +882,7 @@ document.addEventListener('visibilitychange',()=>{activeFrom=Date.now();restTick
 addEventListener('storage',e=>{if(e.key==RK&&!document.hidden){let end;try{end=JSON.parse(e.newValue)?.end}catch{}if(!!end!==!!memory?.end)restTick()}});
 
 /* 有新版就自動換上，不等手機的舊畫面過期；戰鬥或視窗打開時不打斷 */
-const VER='20261220f',fresher=async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^\w{9,12}$/.test(v)&&v!=VER&&!paused&&!B&&!P&&!F&&$('#ov').hidden&&!location.search.includes(v))location.replace('?v='+v)}catch{}};
+const VER='20261223a',fresher=async()=>{try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(/^\w{9,12}$/.test(v)&&v!=VER&&!paused&&!B&&!P&&!F&&$('#ov').hidden&&!location.search.includes(v))location.replace('?v='+v)}catch{}};
 if(location.hostname.endsWith('github.io')){fresher();document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresher()})}
 if(hot?.ready)hot.ready(d=>{if(d?.food)S={...S,...d};if(!paused)draw()});else if(!paused)draw();
 }</script></body></html>
